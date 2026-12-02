@@ -1,0 +1,61 @@
+name: PHP SDK Release
+
+on:
+  # Manual re-publish only: the automated publish for each release runs as the `publish` job
+  # inside release-please.yml, in the same run that cuts the tag (dispatching a workflow here
+  # instead would resolve it on the repository's default branch only, which breaks releasing
+  # from any other release line). Dispatch this workflow at an existing release tag to re-run
+  # a failed or skipped publish. A dispatched run is top-level, so OIDC trusted-publisher
+  # claims name this file; register it as an additional trusted publisher only when manual
+  # re-publishes are used. Never add a workflow_call trigger here — registries reject
+  # publishes from called (reusable) workflows.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        with:
+          php-version: "8.1"
+      # The released composer.json is what Packagist reads for this version, so it is held to
+      # Composer's publish checks here, with warnings failing the run, before Packagist is told
+      # about the tag.
+      - run: composer validate --strict
+      # Packagist serves versions straight from git tags, but only learns about a new tag when
+      # something tells it: its GitHub hook, or this call to its update-package API. The call is
+      # what makes a release fail loudly when the package was never submitted to Packagist or the
+      # credentials cannot maintain it. Without the secrets it is skipped with a notice, leaving a
+      # repository that relies on the GitHub hook alone publishing exactly as before. Only one of
+      # the two set is a misconfiguration rather than an opt-out, so it fails instead of skipping.
+      #
+      # Every value reaches the script through the environment, never spliced into it. The
+      # credentials travel as a header on curl's standard input (`-H @-`) rather than on its
+      # command line, where other processes on the runner could read them, and the request body is
+      # JSON-encoded by PHP rather than assembled by the shell.
+      - name: Update the package on Packagist
+        env:
+          PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+          PACKAGIST_API_TOKEN: ${{ secrets.PACKAGIST_API_TOKEN || secrets.PACKAGIST_SAFE_KEY }}
+          PACKAGIST_PACKAGE_URL: "https://packagist.org/packages/scalar/api-php"
+        run: |
+          if [ -z "${PACKAGIST_USERNAME}" ] && [ -z "${PACKAGIST_API_TOKEN}" ]; then
+            echo "::notice title=Packagist update skipped::Neither of PACKAGIST_USERNAME and PACKAGIST_API_TOKEN is set, so Packagist was not notified of this release. It still picks up the tag through its GitHub hook if the package has one; add both secrets to have each release notify Packagist and check the package and credentials here."
+            exit 0
+          fi
+          if [ -z "${PACKAGIST_USERNAME}" ] || [ -z "${PACKAGIST_API_TOKEN}" ]; then
+            echo "::error title=Packagist credentials incomplete::Only one of PACKAGIST_USERNAME and PACKAGIST_API_TOKEN is set. Packagist authenticates the username and the API token together: add the missing one, or remove both to rely on Packagist's GitHub hook."
+            exit 1
+          fi
+          payload="$(php -r 'echo json_encode(["repository" => getenv("PACKAGIST_PACKAGE_URL")], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);')"
+          printf 'Authorization: Bearer %s:%s\n' "${PACKAGIST_USERNAME}" "${PACKAGIST_API_TOKEN}" \
+            | curl --silent --show-error --fail-with-body --retry 3 \
+              --user-agent "scalar-sdk-release" \
+              --header @- --header "Content-Type: application/json" \
+              --data "${payload}" \
+              https://packagist.org/api/update-package
+          echo
