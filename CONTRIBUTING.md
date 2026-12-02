@@ -68,7 +68,7 @@ To install from git, add the repository to your project's `composer.json` and re
 ```json
 {
   "repositories": [{ "type": "vcs", "url": "<repository url>" }],
-  "require": { "scalar/sdk": "dev-main" }
+  "require": { "scalar/api-php": "dev-main" }
 }
 ```
 
@@ -76,8 +76,8 @@ Or reference a local checkout:
 
 ```json
 {
-  "repositories": [{ "type": "path", "url": "/path/to/scalar/sdk" }],
-  "require": { "scalar/sdk": "*" }
+  "repositories": [{ "type": "path", "url": "/path/to/scalar/api-php" }],
+  "require": { "scalar/api-php": "*" }
 }
 ```
 
