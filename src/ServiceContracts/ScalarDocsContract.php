@@ -1,0 +1,220 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ScalarSdk\ServiceContracts;
+
+use ScalarSdk\Core\Exceptions\APIException;
+use ScalarSdk\RequestOptions;
+use ScalarSdk\ScalarDocs\DocsProject;
+use ScalarSdk\ScalarDocs\GithubProject;
+use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\BitbucketRepository;
+use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GithubRepository;
+use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\Provider;
+use ScalarSdk\ScalarDocs\ScalarDocListProjectConfigResponse;
+use ScalarSdk\ScalarDocs\ScalarDocListProjectDomainResponse;
+use ScalarSdk\ScalarDocs\ScalarDocListProjectDomainStatusResponse;
+use ScalarSdk\ScalarDocs\ScalarDocListProjectsResponse;
+use ScalarSdk\ScalarDocs\ScalarDocNewGuideResponse;
+use ScalarSdk\ScalarDocs\ScalarDocPublishGuideResponse;
+use ScalarSdk\ScalarDocs\ScalarDocPublishProjectResponse;
+use ScalarSdk\ScalarDocs\ScalarDocUpdateProjectConfigResponse;
+
+/**
+ * @phpstan-import-type BitbucketRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\BitbucketRepository
+ * @phpstan-import-type GithubRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GithubRepository
+ * @phpstan-import-type CommitShaShape from \ScalarSdk\ScalarDocs\ScalarDocPublishProjectParams\CommitSha
+ * @phpstan-import-type LoginPortalUIDShape from \ScalarSdk\ScalarDocs\ScalarDocUpdateProjectParams\LoginPortalUID
+ * @phpstan-import-type RequestOpts from \ScalarSdk\RequestOptions
+ */
+interface ScalarDocsContract
+{
+    /**
+     * @api
+     *
+     * @param list<string> $allowedDomains
+     * @param list<string> $allowedUsers
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function createGuide(
+        array $allowedDomains,
+        array $allowedUsers,
+        bool $isPrivate,
+        string $name,
+        ?string $slug = null,
+        RequestOptions|array|null $requestOptions = null,
+    ): ScalarDocNewGuideResponse;
+
+    /**
+     * @api
+     *
+     * @param Provider|value-of<Provider> $provider
+     * @param BitbucketRepository|BitbucketRepositoryShape $bitbucketRepository
+     * @param GithubRepository|GithubRepositoryShape $githubRepository
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function createProject(
+        string $name,
+        Provider|string $provider,
+        BitbucketRepository|array|null $bitbucketRepository = null,
+        ?bool $blank = null,
+        GithubRepository|array|null $githubRepository = null,
+        ?bool $isPrivate = null,
+        ?string $slug = null,
+        RequestOptions|array|null $requestOptions = null,
+    ): DocsProject;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function deleteProject(
+        string $slug,
+        RequestOptions|array|null $requestOptions = null,
+    ): mixed;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return list<GithubProject>
+     *
+     * @throws APIException
+     */
+    public function listGuides(RequestOptions|array|null $requestOptions = null): array;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function listProjectConfig(
+        string $slug,
+        ?string $ref = null,
+        RequestOptions|array|null $requestOptions = null,
+    ): ScalarDocListProjectConfigResponse;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function listProjectDomain(
+        string $slug,
+        RequestOptions|array|null $requestOptions = null,
+    ): ScalarDocListProjectDomainResponse;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function listProjectDomainStatus(
+        string $slug,
+        RequestOptions|array|null $requestOptions = null,
+    ): ScalarDocListProjectDomainStatusResponse;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function listProjects(
+        ?int $limit = null,
+        RequestOptions|array|null $requestOptions = null,
+    ): ScalarDocListProjectsResponse;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function publishGuide(
+        string $slug,
+        RequestOptions|array|null $requestOptions = null,
+    ): ScalarDocPublishGuideResponse;
+
+    /**
+     * @api
+     *
+     * @param CommitShaShape $commitSha
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function publishProject(
+        string $slug,
+        ?string $commitSha = null,
+        ?string $configPath = null,
+        ?bool $preview = null,
+        RequestOptions|array|null $requestOptions = null,
+    ): ScalarDocPublishProjectResponse;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function retrieveProject(
+        string $slug,
+        RequestOptions|array|null $requestOptions = null,
+    ): DocsProject;
+
+    /**
+     * @api
+     *
+     * @param list<string> $accessGroups
+     * @param LoginPortalUIDShape $loginPortalUID
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function updateProject(
+        string $slug,
+        ?array $accessGroups = null,
+        ?string $activeThemeID = null,
+        ?bool $agentEnabled = null,
+        ?bool $analyticsEnabled = null,
+        ?bool $isPrivate = null,
+        ?string $loginPortalUID = null,
+        ?string $name = null,
+        RequestOptions|array|null $requestOptions = null,
+    ): mixed;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function updateProjectConfig(
+        string $slug,
+        string $content,
+        ?string $baseToken = null,
+        ?string $message = null,
+        ?string $path = null,
+        ?string $ref = null,
+        RequestOptions|array|null $requestOptions = null,
+    ): ScalarDocUpdateProjectConfigResponse;
+}

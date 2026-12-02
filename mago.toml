@@ -1,0 +1,9 @@
+php-version = "8.1"
+
+[formatter]
+print-width = 80
+tab-width = 4
+use-tabs = false
+
+[source]
+paths = ["src", "examples", "tests"]

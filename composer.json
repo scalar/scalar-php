@@ -1,0 +1,48 @@
+{
+  "$schema": "https://getcomposer.org/schema.json",
+  "license": "Apache-2.0",
+  "authors": [
+    {
+      "name": "Scalar"
+    }
+  ],
+  "autoload": {
+    "files": [
+      "src/Version.php"
+    ],
+    "psr-4": {
+      "ScalarSdk\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "php-http/discovery": false
+    },
+    "platform": {
+      "php": "8.1"
+    },
+    "preferred-install": "dist",
+    "sort-packages": true
+  },
+  "description": "API for managing Scalar platform resources.",
+  "name": "scalar/sdk",
+  "require": {
+    "php": ">=8.1",
+    "php-http/discovery": "^1",
+    "psr/http-client": "^1",
+    "psr/http-client-implementation": "^1",
+    "psr/http-factory-implementation": "^1",
+    "psr/http-message": "^1|^2"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5"
+  },
+  "suggest": {
+    "psr/log": "Send the request log to a PSR-3 logger through the `logger` request option."
+  }
+}
