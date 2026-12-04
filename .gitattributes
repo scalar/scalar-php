@@ -1,0 +1,15 @@
+# Development-only files, left out of the Composer dist archive (`git archive`, `composer archive`).
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.manifest.json export-ignore
+/.release-please-manifest.json export-ignore
+/CONTRIBUTING.md export-ignore
+/VERSIONING.md export-ignore
+/examples export-ignore
+/mago.toml export-ignore
+/openapi.augmented.json export-ignore
+/phpunit.xml.dist export-ignore
+/release-please-config.json export-ignore
+/scalar-sdk.manifest.json export-ignore
+/tests export-ignore

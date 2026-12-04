@@ -53,7 +53,7 @@ interface LoginPortalsRawContract
      * @param array<string,mixed>|LoginPortalUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -79,7 +79,7 @@ interface LoginPortalsRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

@@ -48,6 +48,7 @@ class APIStatusException extends APIException
         bool $bodyInMessage = true,
     ) {
         $this->response = $response;
+        $this->bodyInMessage = $bodyInMessage;
         $this->status = $response->getStatusCode();
         // A payload handed in is the error itself. Decoding the response instead would read the
         // rest of a stream's event text, which holds no `type` or `code` of its own.

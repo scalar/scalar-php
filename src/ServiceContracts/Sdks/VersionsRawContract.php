@@ -21,7 +21,7 @@ interface VersionsRawContract
      * @param array<string,mixed>|VersionCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -37,7 +37,7 @@ interface VersionsRawContract
      * @param array<string,mixed>|VersionDeleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

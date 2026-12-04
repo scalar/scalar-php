@@ -1,16 +1,16 @@
 ---
 name: scalar-php-sdk
-description: "PHP SDK for Scalar API. Use when writing PHP code that calls Scalar API with the scalar/sdk package: installing it, constructing and authenticating the client, and calling API operations."
+description: "PHP SDK for Scalar API. Use when writing PHP code that calls Scalar API with the scalar/api-php package: installing it, constructing and authenticating the client, and calling API operations."
 ---
 
 # Scalar PHP SDK
 
-Generated PHP client for Scalar API, published as `scalar/sdk`. Use the generated client instead of hand-writing HTTP requests.
+Generated PHP client for Scalar API, published as `scalar/api-php`. Use the generated client instead of hand-writing HTTP requests.
 
 ## Install
 
 ```sh
-composer require scalar/sdk
+composer require scalar/api-php
 ```
 
 ## Client setup and authentication
@@ -50,9 +50,9 @@ Non-success responses throw generated API errors. Error objects expose status, h
 
 ## Requirements
 
-- PHP >=8.1
+- PHP ^8.2
 
 ## Reference files
 
-- [README.md](../../../README.md) — full feature tour: client options, request options, retries and timeouts, logging.
+- [README.md](../../../README.md) — full feature tour: client options, request options, retries and timeouts, undocumented requests, logging.
 - [api.md](../../../api.md) — complete catalogue of every operation with request and response types.

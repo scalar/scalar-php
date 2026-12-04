@@ -60,5 +60,5 @@ interface VersionContract
         string $namespace,
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }
