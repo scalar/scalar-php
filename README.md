@@ -16,6 +16,7 @@ The full API of this library can be found in [api.md](./api.md).
 - [Client Options](#client-options)
 - [Request Options](#request-options)
 - [Retries and Timeouts](#retries-and-timeouts)
+- [Undocumented requests](#undocumented-requests)
 - [Helpers](#helpers)
 - [Logging](#logging)
 - [Requirements](#requirements)
@@ -158,6 +159,29 @@ $client = new Client(requestOptions: [
 
 Generated clients support request timeouts and retry temporary failures such as network errors, 408, 409, 429, and 5xx responses. Retry delays honor `Retry-After` headers when present. Tune the retry and timeout client options shown above, or override them per request.
 
+### Default retries
+
+A temporary failure is retried 2 times by default, waiting up to `initialRetryDelay` (0.5 seconds) before the first retry and doubling the wait up to `maxRetryDelay` (8 seconds). Set `maxRetries` on the client, or in a method call's `requestOptions`, to change it; `0` turns retries off.
+
+<br />
+
+## Undocumented requests
+
+To call an endpoint this SDK has no method for, use `$client->request(...)`. It sends the request the way a generated method does: with the client's credentials and default headers, its retries, timeout and middleware, and the same exceptions on a failed request. `query` and `headers` are arrays, an array `body` is sent as JSON, and `options` takes the same request options a method call's `requestOptions` does. It returns a `BaseResponse`, a PSR-7 response; pass `convert: 'mixed'` for `parse()` to return the decoded body. To send a field a method does not declare, set `extraQueryParams`, `extraBodyParams` or `extraHeaders` in that call's `requestOptions`.
+
+```php
+$response = $client->request(
+    method: 'POST',
+    path: '/undocumented/endpoint',
+    query: ['limit' => 10],
+    headers: ['X-Custom-Header' => 'value'],
+    body: ['name' => 'value'],
+    convert: 'mixed',
+);
+
+var_dump($response->getStatusCode(), $response->parse());
+```
+
 <br />
 
 ## Helpers
@@ -195,6 +219,6 @@ $client = new Client(requestOptions: [
 
 ## Requirements
 
-- PHP >=8.1
+- PHP ^8.2
 
 Powered by Scalar.

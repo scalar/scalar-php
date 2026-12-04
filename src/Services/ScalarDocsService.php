@@ -142,7 +142,7 @@ final class ScalarDocsService implements ScalarDocsContract
     public function deleteProject(
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->deleteProject(
             $slug,
@@ -363,7 +363,7 @@ final class ScalarDocsService implements ScalarDocsContract
         ?string $loginPortalUID = null,
         ?string $name = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'accessGroups' => $accessGroups,
             'activeThemeID' => $activeThemeID,

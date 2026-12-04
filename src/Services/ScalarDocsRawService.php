@@ -136,7 +136,7 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -149,7 +149,7 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
             method: 'delete',
             path: ['v1/docs/%1$s', $slug],
             options: $requestOptions,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -384,7 +384,7 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
      * }|ScalarDocUpdateProjectParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -404,7 +404,7 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
             path: ['v1/docs/%1$s', $slug],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 

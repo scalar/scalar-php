@@ -94,7 +94,7 @@ final class AccessGroupsRawService implements AccessGroupsRawContract
      * @param array{name?: string, slug?: string}|AccessGroupUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -114,7 +114,7 @@ final class AccessGroupsRawService implements AccessGroupsRawContract
             path: ['v1/access-groups/%1$s', $slug_],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -125,7 +125,7 @@ final class AccessGroupsRawService implements AccessGroupsRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -138,7 +138,7 @@ final class AccessGroupsRawService implements AccessGroupsRawContract
             method: 'delete',
             path: ['v1/access-groups/%1$s', $slug],
             options: $requestOptions,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

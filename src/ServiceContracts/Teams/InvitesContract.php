@@ -23,7 +23,7 @@ interface InvitesContract
     public function cancel(
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -37,7 +37,7 @@ interface InvitesContract
         string $email,
         Role|string $role,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -49,5 +49,5 @@ interface InvitesContract
     public function resend(
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

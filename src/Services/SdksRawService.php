@@ -111,7 +111,7 @@ final class SdksRawService implements SdksRawContract
      * }|SdkUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -131,7 +131,7 @@ final class SdksRawService implements SdksRawContract
             path: ['v1/sdks/%1$s', $uid],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -173,7 +173,7 @@ final class SdksRawService implements SdksRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -186,7 +186,7 @@ final class SdksRawService implements SdksRawContract
             method: 'delete',
             path: ['v1/sdks/%1$s', $uid],
             options: $requestOptions,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 

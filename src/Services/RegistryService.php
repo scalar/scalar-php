@@ -92,7 +92,7 @@ final class RegistryService implements RegistryContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'accessGroupSlug' => $accessGroupSlug,
@@ -160,7 +160,7 @@ final class RegistryService implements RegistryContract
         string $slug,
         string $namespace,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['namespace' => $namespace]);
 
         // @phpstan-ignore-next-line argument.type
@@ -190,7 +190,7 @@ final class RegistryService implements RegistryContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'accessGroupSlug' => $accessGroupSlug,
@@ -220,7 +220,7 @@ final class RegistryService implements RegistryContract
         string $namespace,
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'slug' => $slug,
@@ -363,7 +363,7 @@ final class RegistryService implements RegistryContract
         ?string $ruleset = null,
         ?string $title = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'description' => $description,

@@ -32,6 +32,7 @@ use ScalarSdk\Core\Contracts\BaseModel;
  *   uid: string,
  *   updatedAt: int,
  *   userInfoHookURL: string,
+ *   privacyRevision?: string|null,
  *   repository?: null|GithubProjectRepository|GithubProjectRepositoryShape,
  *   typesenseID?: float|null,
  *   userInfoHookSecretUID?: string|null,
@@ -95,6 +96,9 @@ final class GithubProject implements BaseModel
 
     #[Required('userInfoHookUrl')]
     public string $userInfoHookURL;
+
+    #[Optional]
+    public ?string $privacyRevision;
 
     #[Optional(nullable: true)]
     public ?GithubProjectRepository $repository;
@@ -188,6 +192,7 @@ final class GithubProject implements BaseModel
         string $uid,
         int $updatedAt,
         string $userInfoHookURL,
+        ?string $privacyRevision = null,
         GithubProjectRepository|array|null $repository = null,
         ?float $typesenseID = null,
         ?string $userInfoHookSecretUID = null,
@@ -213,6 +218,8 @@ final class GithubProject implements BaseModel
         $self['updatedAt'] = $updatedAt;
         $self['userInfoHookURL'] = $userInfoHookURL;
 
+        null !== $privacyRevision && ($self['privacyRevision'] =
+            $privacyRevision);
         null !== $repository && ($self['repository'] = $repository);
         null !== $typesenseID && ($self['typesenseID'] = $typesenseID);
         null !== $userInfoHookSecretUID && ($self['userInfoHookSecretUID'] =
@@ -364,6 +371,14 @@ final class GithubProject implements BaseModel
     {
         $self = clone $this;
         $self['userInfoHookURL'] = $userInfoHookURL;
+
+        return $self;
+    }
+
+    public function withPrivacyRevision(string $privacyRevision): self
+    {
+        $self = clone $this;
+        $self['privacyRevision'] = $privacyRevision;
 
         return $self;
     }

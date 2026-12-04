@@ -82,7 +82,7 @@ interface ScalarDocsContract
     public function deleteProject(
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -203,7 +203,7 @@ interface ScalarDocsContract
         ?string $loginPortalUID = null,
         ?string $name = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
