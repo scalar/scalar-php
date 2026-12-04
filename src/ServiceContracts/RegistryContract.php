@@ -50,7 +50,7 @@ interface RegistryContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -84,7 +84,7 @@ interface RegistryContract
         string $slug,
         string $namespace,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -101,7 +101,7 @@ interface RegistryContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -115,7 +115,7 @@ interface RegistryContract
         string $namespace,
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -191,7 +191,7 @@ interface RegistryContract
         ?string $ruleset = null,
         ?string $title = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api

@@ -59,7 +59,7 @@ interface LoginPortalsContract
         string $slug,
         ?string $title = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -82,5 +82,5 @@ interface LoginPortalsContract
     public function delete(
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

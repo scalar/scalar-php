@@ -35,7 +35,7 @@ final class DomainsRawService implements DomainsRawContract
      * @param array{domain: string}|DomainCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -55,7 +55,7 @@ final class DomainsRawService implements DomainsRawContract
             path: ['v1/access-groups/%1$s/domains', $slug],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -67,7 +67,7 @@ final class DomainsRawService implements DomainsRawContract
      * @param array{domain: string}|DomainDeleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -87,7 +87,7 @@ final class DomainsRawService implements DomainsRawContract
             path: ['v1/access-groups/%1$s/domains', $slug],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

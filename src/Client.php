@@ -8,6 +8,7 @@ use Http\Discovery\Exception\NotFoundException;
 use Http\Discovery\Psr17FactoryDiscovery;
 use Http\Discovery\Psr18ClientDiscovery;
 use ScalarSdk\Core\BaseClient;
+use ScalarSdk\Core\Implementation\RequestLog;
 use ScalarSdk\Core\Implementation\StreamingHttpClient;
 use ScalarSdk\Core\Util;
 use ScalarSdk\Services\AccessGroupsService;
@@ -100,6 +101,7 @@ class Client extends BaseClient
         ?string $bearerAuth = null,
         #[\SensitiveParameter]
         ?string $oAuth2 = null,
+        #[\SensitiveParameter]
         ?string $baseUrl = null,
         RequestOptions|array|null $requestOptions = null,
     ) {
@@ -193,6 +195,7 @@ class Client extends BaseClient
      */
     public function withOptions(
         RequestOptions|array|null $requestOptions = null,
+        #[\SensitiveParameter]
         ?string $baseUrl = null,
     ): static {
         $client = clone $this;
@@ -269,6 +272,9 @@ class Client extends BaseClient
                 $options->extraQueryParams = self::maskedValues($options->extraQueryParams);
             }
             $properties['options'] = $options;
+        }
+        if (isset($properties['baseUrl'])) {
+            $properties['baseUrl'] = RequestLog::url($properties['baseUrl']);
         }
 
         return $properties;

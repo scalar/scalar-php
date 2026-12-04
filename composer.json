@@ -24,7 +24,7 @@
       "php-http/discovery": false
     },
     "platform": {
-      "php": "8.1"
+      "php": "8.2"
     },
     "preferred-install": "dist",
     "sort-packages": true
@@ -33,7 +33,7 @@
   "homepage": "https://github.com/scalar/scalar-php",
   "name": "scalar/api-php",
   "require": {
-    "php": ">=8.1",
+    "php": "^8.2",
     "php-http/discovery": "^1",
     "psr/http-client": "^1",
     "psr/http-client-implementation": "^1",

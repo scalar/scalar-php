@@ -47,7 +47,7 @@ final class MembersService implements MembersContract
         string $uid,
         Role|string $role,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['role' => $role]);
 
         // @phpstan-ignore-next-line argument.type
@@ -89,7 +89,7 @@ final class MembersService implements MembersContract
     public function delete(
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->delete($uid, requestOptions: $requestOptions);
 

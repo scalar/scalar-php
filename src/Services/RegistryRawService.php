@@ -91,7 +91,7 @@ final class RegistryRawService implements RegistryRawContract
      * }|RegistryCreateAPIDocumentAccessGroupParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -114,7 +114,7 @@ final class RegistryRawService implements RegistryRawContract
             path: ['v1/apis/%1$s/%2$s/access-group', $namespace, $slug],
             body: (object) array_diff_key($parsed, array_flip(['namespace'])),
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -164,7 +164,7 @@ final class RegistryRawService implements RegistryRawContract
      * @param array{namespace: string}|RegistryDeleteAPIDocumentParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -185,7 +185,7 @@ final class RegistryRawService implements RegistryRawContract
             method: 'delete',
             path: ['v1/apis/%1$s/%2$s', $namespace, $slug],
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -200,7 +200,7 @@ final class RegistryRawService implements RegistryRawContract
      * }|RegistryDeleteAPIDocumentAccessGroupParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -223,7 +223,7 @@ final class RegistryRawService implements RegistryRawContract
             path: ['v1/apis/%1$s/%2$s/access-group', $namespace, $slug],
             body: (object) array_diff_key($parsed, array_flip(['namespace'])),
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -237,7 +237,7 @@ final class RegistryRawService implements RegistryRawContract
      * }|RegistryDeleteAPIDocumentVersionParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -266,7 +266,7 @@ final class RegistryRawService implements RegistryRawContract
                 $semver,
             ],
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -418,7 +418,7 @@ final class RegistryRawService implements RegistryRawContract
      * }|RegistryUpdateAPIDocumentParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -440,7 +440,7 @@ final class RegistryRawService implements RegistryRawContract
             path: ['v1/apis/%1$s/%2$s', $namespace, $slug],
             body: (object) array_diff_key($parsed, array_flip(['namespace'])),
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 

@@ -41,7 +41,7 @@ interface SchemasRawContract
      * @param array<string,mixed>|SchemaUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -71,7 +71,7 @@ interface SchemasRawContract
      * @param array<string,mixed>|SchemaDeleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

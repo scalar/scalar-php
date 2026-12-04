@@ -2,7 +2,7 @@
 
 ## Setting up the environment
 
-This package needs PHP >=8.1 and [Composer](https://getcomposer.org/). A plain
+This package needs PHP ^8.2 and [Composer](https://getcomposer.org/). A plain
 `composer install` resolves, since `php-http/discovery` provides the virtual PSR implementation
 packages `composer.json` requires, but it installs no HTTP client: `composer.json` turns off
 discovery's Composer plugin, and constructing `Client` throws when discovery finds no PSR-18 client

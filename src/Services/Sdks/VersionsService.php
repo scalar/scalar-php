@@ -46,7 +46,7 @@ final class VersionsService implements VersionsContract
         string $version,
         mixed $apiVersion = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'version' => $version,
             'apiVersion' => $apiVersion,
@@ -75,7 +75,7 @@ final class VersionsService implements VersionsContract
         string $version,
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['uid' => $uid]);
 
         // @phpstan-ignore-next-line argument.type
