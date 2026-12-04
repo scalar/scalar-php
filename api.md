@@ -1079,6 +1079,7 @@ $response = $client->scalarDocs->createProject(
     ],
     blank: true,
     githubRepository: ['installationId' => 84, 'repoId' => 123456789],
+    gitlabRepository: ['id' => 278964],
     isPrivate: false,
     slug: 'acme-api',
 );

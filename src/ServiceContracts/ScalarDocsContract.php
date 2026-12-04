@@ -10,6 +10,7 @@ use ScalarSdk\ScalarDocs\DocsProject;
 use ScalarSdk\ScalarDocs\GithubProject;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\BitbucketRepository;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GithubRepository;
+use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GitlabRepository;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\Provider;
 use ScalarSdk\ScalarDocs\ScalarDocListProjectConfigResponse;
 use ScalarSdk\ScalarDocs\ScalarDocListProjectDomainResponse;
@@ -23,6 +24,7 @@ use ScalarSdk\ScalarDocs\ScalarDocUpdateProjectConfigResponse;
 /**
  * @phpstan-import-type BitbucketRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\BitbucketRepository
  * @phpstan-import-type GithubRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GithubRepository
+ * @phpstan-import-type GitlabRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GitlabRepository
  * @phpstan-import-type CommitShaShape from \ScalarSdk\ScalarDocs\ScalarDocPublishProjectParams\CommitSha
  * @phpstan-import-type LoginPortalUIDShape from \ScalarSdk\ScalarDocs\ScalarDocUpdateProjectParams\LoginPortalUID
  * @phpstan-import-type RequestOpts from \ScalarSdk\RequestOptions
@@ -53,6 +55,7 @@ interface ScalarDocsContract
      * @param Provider|value-of<Provider> $provider
      * @param BitbucketRepository|BitbucketRepositoryShape $bitbucketRepository
      * @param GithubRepository|GithubRepositoryShape $githubRepository
+     * @param GitlabRepository|GitlabRepositoryShape $gitlabRepository
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -63,6 +66,7 @@ interface ScalarDocsContract
         BitbucketRepository|array|null $bitbucketRepository = null,
         ?bool $blank = null,
         GithubRepository|array|null $githubRepository = null,
+        GitlabRepository|array|null $gitlabRepository = null,
         ?bool $isPrivate = null,
         ?string $slug = null,
         RequestOptions|array|null $requestOptions = null,
