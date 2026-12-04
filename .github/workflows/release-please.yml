@@ -114,7 +114,7 @@ jobs:
           ref: ${{ needs.release-please.outputs.tag_name }}
       - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
         with:
-          php-version: "8.1"
+          php-version: "8.2"
       # The released composer.json is what Packagist reads for this version, so it is held to
       # Composer's publish checks here, with warnings failing the run, before Packagist is told
       # about the tag.
