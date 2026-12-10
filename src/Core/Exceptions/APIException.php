@@ -22,6 +22,13 @@ class APIException extends ScalarSdkException
      */
     protected bool $bodyInMessage = true;
 
+    /**
+     * Whether {@see $body} is text cut at its size limit, so a URL in it can end before the `@` its
+     * userinfo is masked up to; what is printed of it is then masked as cut text
+     * (`RequestLog::redactCut()`).
+     */
+    protected bool $bodyCut = false;
+
     public function __construct(
         public RequestInterface $request,
         ?\Throwable $previous = null,
@@ -48,15 +55,15 @@ class APIException extends ScalarSdkException
      * headers it was sent with, a base URL's `user:pass@` userinfo, a credential query value, the
      * `Authorization` header; here they are masked, the response's headers the same way, and every
      * string in the body is redacted as the dump's message is. `$request`, `$response`, `$body` and
-     * the other properties themselves are unchanged, and the message `getMessage()` returns still
-     * quotes the body as it was received.
+     * the other properties themselves are unchanged; the message `getMessage()` returns quotes the
+     * body masked by the same rule (see the root exception's constructor).
      *
      * @return array<string,mixed>
      */
     public function __debugInfo(): array
     {
         $properties = parent::__debugInfo();
-        unset($properties['bodyInMessage']);
+        unset($properties['bodyInMessage'], $properties['bodyCut']);
         $properties['request'] = [
             'method' => $this->request->getMethod(),
             'url' => RequestLog::url($this->request->getUri()),
@@ -71,9 +78,13 @@ class APIException extends ScalarSdkException
         if ($this->bodyInMessage) {
             // The dump's message is `redact()`ed, so the body it quotes gets the same pass: an error
             // page can echo the request line, query credential and all.
-            $properties['body'] = self::redactedBody($this->body);
+            $properties['body'] = self::redactedBody(
+                $this->body,
+                cut: $this->bodyCut,
+            );
             // `errorType` and `errorCode` are read from that body, so they get the same pass.
             foreach (['errorType', 'errorCode'] as $field) {
+                // A non-string value (an integer `code`) is kept as it is: `redact()` takes text, and a number carries no URL.
                 if (
                     isset($properties[$field]) && is_string($properties[$field])
                 ) {
@@ -96,12 +107,21 @@ class APIException extends ScalarSdkException
 
     /**
      * A decoded error body with every string in it, keys included, passed through
-     * {@see RequestLog::redact()}; any other value is kept as it is.
+     * {@see RequestLog::redact()}; any other value is kept as it is. A body that is text cut at its
+     * size limit (`$cut`) goes through {@see RequestLog::redactCut()} instead. The status error's message
+     * is built from it too: masked before `json_encode()`, since encoding turns a URL already
+     * JSON-escaped in the body (`https:\/\/`) into `https:\\/\\/`, which a pass over the message
+     * cannot see. Two keys that mask to the same text collapse into one, the last value kept: an entry
+     * is lost from the printed body, never a credential shown.
      */
-    private static function redactedBody(mixed $body): mixed
-    {
+    protected static function redactedBody(
+        mixed $body,
+        bool $cut = false,
+    ): mixed {
         if (is_string($body)) {
-            return RequestLog::redact($body);
+            return $cut
+                ? RequestLog::redactCut($body)
+                : RequestLog::redact($body);
         }
         if (!is_array($body)) {
             return $body;
