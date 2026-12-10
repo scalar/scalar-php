@@ -52,7 +52,7 @@ interface AccessGroupsRawContract
      * @param array<string,mixed>|AccessGroupUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -67,7 +67,7 @@ interface AccessGroupsRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

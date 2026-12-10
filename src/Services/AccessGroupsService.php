@@ -106,7 +106,7 @@ final class AccessGroupsService implements AccessGroupsContract
         ?string $name = null,
         ?string $slug = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['name' => $name, 'slug' => $slug]);
 
         // @phpstan-ignore-next-line argument.type
@@ -131,7 +131,7 @@ final class AccessGroupsService implements AccessGroupsContract
     public function delete(
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->delete($slug, requestOptions: $requestOptions);
 

@@ -81,6 +81,7 @@ final class ScalarDocsServiceTest extends SmokeTestCase
                         'installationId' => 84,
                         'repoId' => 123456789,
                     ],
+                    gitlabRepository: ['id' => 278964],
                     isPrivate: false,
                     slug: 'acme-api',
                 );

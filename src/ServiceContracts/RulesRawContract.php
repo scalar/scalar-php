@@ -44,7 +44,7 @@ interface RulesRawContract
      * @param array<string,mixed>|RuleCreateRulesetAccessGroupParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -60,7 +60,7 @@ interface RulesRawContract
      * @param array<string,mixed>|RuleDeleteRulesetParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -77,7 +77,7 @@ interface RulesRawContract
      * @param array<string,mixed>|RuleDeleteRulesetAccessGroupParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -124,7 +124,7 @@ interface RulesRawContract
      * @param array<string,mixed>|RuleUpdateRulesetParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

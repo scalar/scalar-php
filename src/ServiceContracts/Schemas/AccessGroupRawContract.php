@@ -22,7 +22,7 @@ interface AccessGroupRawContract
      * @param array<string,mixed>|AccessGroupCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -39,7 +39,7 @@ interface AccessGroupRawContract
      * @param array<string,mixed>|AccessGroupDeleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

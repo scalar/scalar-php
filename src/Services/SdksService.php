@@ -125,7 +125,7 @@ final class SdksService implements SdksContract
         ?string $slug = null,
         ?string $title = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'apiUID' => $apiUID,
             'apiVersion' => $apiVersion,
@@ -181,7 +181,7 @@ final class SdksService implements SdksContract
     public function delete(
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->delete($uid, requestOptions: $requestOptions);
 

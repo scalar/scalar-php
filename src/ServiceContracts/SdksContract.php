@@ -64,7 +64,7 @@ interface SdksContract
         ?string $slug = null,
         ?string $title = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -88,7 +88,7 @@ interface SdksContract
     public function delete(
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api

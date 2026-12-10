@@ -115,7 +115,7 @@ final class VersionService implements VersionContract
         string $namespace,
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'slug' => $slug,

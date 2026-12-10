@@ -24,15 +24,16 @@
       "php-http/discovery": false
     },
     "platform": {
-      "php": "8.1"
+      "php": "8.2"
     },
     "preferred-install": "dist",
     "sort-packages": true
   },
   "description": "API for managing Scalar platform resources.",
-  "name": "scalar/sdk",
+  "homepage": "https://github.com/scalar/scalar-php",
+  "name": "scalar/api-php",
   "require": {
-    "php": ">=8.1",
+    "php": "^8.2",
     "php-http/discovery": "^1",
     "psr/http-client": "^1",
     "psr/http-client-implementation": "^1",
@@ -44,5 +45,9 @@
   },
   "suggest": {
     "psr/log": "Send the request log to a PSR-3 logger through the `logger` request option."
+  },
+  "support": {
+    "issues": "https://github.com/scalar/scalar-php/issues",
+    "source": "https://github.com/scalar/scalar-php"
   }
 }
