@@ -16,7 +16,11 @@ use ScalarSdk\Core\Contracts\BaseModel;
  * @see ScalarSdk\Services\RegistryService::createAPIDocumentVersion()
  *
  * @phpstan-type RegistryCreateAPIDocumentVersionParamsShape = array{
- *   namespace: string, document: string, version: string, force?: bool|null
+ *   namespace: string,
+ *   document: string,
+ *   version: string,
+ *   force?: bool|null,
+ *   isCurrent?: bool|null,
  * }
  */
 final class RegistryCreateAPIDocumentVersionParams implements BaseModel
@@ -36,6 +40,12 @@ final class RegistryCreateAPIDocumentVersionParams implements BaseModel
 
     #[Optional]
     public ?bool $force;
+
+    /**
+     * Make this the current version of the document or, for a tagged version such as `1.0.0-beta`, of that tag only. Defaults to true; send false to add the version without making it current. Either way, linked SDKs build a new untagged version, and those builds can become current and sync to their repositories.
+     */
+    #[Optional]
+    public ?bool $isCurrent;
 
     /**
      * `new RegistryCreateAPIDocumentVersionParams()` is missing required properties by the API.
@@ -71,6 +81,7 @@ final class RegistryCreateAPIDocumentVersionParams implements BaseModel
         string $document,
         string $version,
         ?bool $force = null,
+        ?bool $isCurrent = null,
     ): self {
         $self = new self();
 
@@ -79,6 +90,7 @@ final class RegistryCreateAPIDocumentVersionParams implements BaseModel
         $self['version'] = $version;
 
         null !== $force && ($self['force'] = $force);
+        null !== $isCurrent && ($self['isCurrent'] = $isCurrent);
 
         return $self;
     }
@@ -111,6 +123,17 @@ final class RegistryCreateAPIDocumentVersionParams implements BaseModel
     {
         $self = clone $this;
         $self['force'] = $force;
+
+        return $self;
+    }
+
+    /**
+     * Make this the current version of the document or, for a tagged version such as `1.0.0-beta`, of that tag only. Defaults to true; send false to add the version without making it current. Either way, linked SDKs build a new untagged version, and those builds can become current and sync to their repositories.
+     */
+    public function withIsCurrent(bool $isCurrent): self
+    {
+        $self = clone $this;
+        $self['isCurrent'] = $isCurrent;
 
         return $self;
     }

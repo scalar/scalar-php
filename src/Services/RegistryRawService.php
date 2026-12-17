@@ -125,7 +125,11 @@ final class RegistryRawService implements RegistryRawContract
      *
      * @param string $slug Path param
      * @param array{
-     *   namespace: string, document: string, version: string, force?: bool
+     *   namespace: string,
+     *   document: string,
+     *   version: string,
+     *   force?: bool,
+     *   isCurrent?: bool,
      * }|RegistryCreateAPIDocumentVersionParams $params
      * @param RequestOpts|null $requestOptions
      *

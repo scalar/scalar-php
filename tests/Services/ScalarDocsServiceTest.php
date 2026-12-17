@@ -183,7 +183,10 @@ final class ScalarDocsServiceTest extends SmokeTestCase
             'listProjects',
             '/v1/docs',
             static function (Client $client): void {
-                $client->scalarDocs->listProjects(limit: 20);
+                $client->scalarDocs->listProjects(
+                    cursor: 'UakgbKJ5m9gl0JDMbcJqL',
+                    limit: 20,
+                );
             },
         );
     }
@@ -224,6 +227,7 @@ final class ScalarDocsServiceTest extends SmokeTestCase
                     commitSha: '',
                     configPath: 'scalar.config.json',
                     preview: false,
+                    uploadUID: 'x',
                 );
             },
         );

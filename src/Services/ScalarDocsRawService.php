@@ -258,9 +258,9 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
     /**
      * @api
      *
-     * List every docs project on the team.
+     * List the docs projects on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
      *
-     * @param array{limit?: int}|ScalarDocListProjectsParams $params
+     * @param array{cursor?: string, limit?: int}|ScalarDocListProjectsParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<ScalarDocListProjectsResponse>
@@ -313,10 +313,13 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
     /**
      * @api
      *
-     * Start a build and deploy. The returned `publishUid` identifies the publish record.
+     * Start a build and deploy of the tracked branch, of `commitSha`, or of the archive uploaded as `uploadUid`. The returned `publishUid` identifies the publish record.
      *
      * @param array{
-     *   commitSha?: CommitShaShape, configPath?: string, preview?: bool
+     *   commitSha?: CommitShaShape,
+     *   configPath?: string,
+     *   preview?: bool,
+     *   uploadUID?: string,
      * }|ScalarDocPublishProjectParams $params
      * @param RequestOpts|null $requestOptions
      *

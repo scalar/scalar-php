@@ -244,17 +244,19 @@ final class ScalarDocsService implements ScalarDocsContract
     /**
      * @api
      *
-     * List every docs project on the team.
+     * List the docs projects on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
      *
+     * @param string $cursor the `nextCursor` of the previous page, to continue after it
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function listProjects(
+        ?string $cursor = null,
         ?int $limit = null,
         RequestOptions|array|null $requestOptions = null,
     ): ScalarDocListProjectsResponse {
-        $params = Util::removeNulls(['limit' => $limit]);
+        $params = Util::removeNulls(['cursor' => $cursor, 'limit' => $limit]);
 
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->listProjects(
@@ -290,9 +292,11 @@ final class ScalarDocsService implements ScalarDocsContract
     /**
      * @api
      *
-     * Start a build and deploy. The returned `publishUid` identifies the publish record.
+     * Start a build and deploy of the tracked branch, of `commitSha`, or of the archive uploaded as `uploadUid`. The returned `publishUid` identifies the publish record.
      *
      * @param CommitShaShape $commitSha
+     * @param string $configPath The config file to build from, relative to the root of the repository or of the archive. For a repository it defaults to the path saved in the project's settings, otherwise to `scalar.config.json`.
+     * @param string $uploadUID Build the archive of an upload from `createDocsUpload` instead of the repository. An upload is published once, and sending the same request again returns the same publish, unless it failed or was cancelled. To publish again, open a new upload. When Scalar hosts the repository, a production publish also replaces the content of the tracked branch with the archive, and a preview leaves the branch alone. Not together with `commitSha`.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -302,12 +306,14 @@ final class ScalarDocsService implements ScalarDocsContract
         ?string $commitSha = null,
         ?string $configPath = null,
         ?bool $preview = null,
+        ?string $uploadUID = null,
         RequestOptions|array|null $requestOptions = null,
     ): ScalarDocPublishProjectResponse {
         $params = Util::removeNulls([
             'commitSha' => $commitSha,
             'configPath' => $configPath,
             'preview' => $preview,
+            'uploadUID' => $uploadUID,
         ]);
 
         // @phpstan-ignore-next-line argument.type
