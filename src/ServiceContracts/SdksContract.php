@@ -69,12 +69,16 @@ interface SdksContract
     /**
      * @api
      *
+     * @param string $cursor the `nextCursor` of the previous page, to continue after it
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function list(
+        ?string $cursor = null,
         ?int $limit = null,
+        ?string $namespace = null,
+        ?string $slug = null,
         RequestOptions|array|null $requestOptions = null,
     ): SdkListResponse;
 
@@ -100,6 +104,7 @@ interface SdksContract
      */
     public function build(
         string $uid,
+        ?string $config = null,
         ?string $customCodeRef = null,
         ?array $languages = null,
         ?string $version = null,

@@ -60,6 +60,7 @@ interface RegistryContract
      * @param string $document Body param
      * @param string $version Body param
      * @param bool $force Body param
+     * @param bool $isCurrent Body param: Make this the current version of the document or, for a tagged version such as `1.0.0-beta`, of that tag only. Defaults to true; send false to add the version without making it current. Either way, linked SDKs build a new untagged version, and those builds can become current and sync to their repositories.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -70,6 +71,7 @@ interface RegistryContract
         string $document,
         string $version,
         ?bool $force = null,
+        ?bool $isCurrent = null,
         RequestOptions|array|null $requestOptions = null,
     ): ManagedDocVersion;
 

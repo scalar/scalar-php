@@ -12,7 +12,7 @@ use ScalarSdk\Core\Contracts\BaseModel;
  * @phpstan-import-type SdkShape from \ScalarSdk\Sdks\Sdk
  *
  * @phpstan-type SdkListResponseShape = array{
- *   data: list<Sdk|SdkShape>, hasMore: bool
+ *   data: list<Sdk|SdkShape>, hasMore: bool, nextCursor: string|null
  * }
  */
 final class SdkListResponse implements BaseModel
@@ -28,17 +28,23 @@ final class SdkListResponse implements BaseModel
     public bool $hasMore;
 
     /**
+     * Send as `cursor` to get the next page. Null when this is the last page.
+     */
+    #[Required]
+    public ?string $nextCursor;
+
+    /**
      * `new SdkListResponse()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * SdkListResponse::with(data: ..., hasMore: ...)
+     * SdkListResponse::with(data: ..., hasMore: ..., nextCursor: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new SdkListResponse)->withData(...)->withHasMore(...)
+     * (new SdkListResponse)->withData(...)->withHasMore(...)->withNextCursor(...)
      * ```
      */
     public function __construct()
@@ -53,12 +59,16 @@ final class SdkListResponse implements BaseModel
      *
      * @param list<Sdk|SdkShape> $data
      */
-    public static function with(array $data, bool $hasMore): self
-    {
+    public static function with(
+        array $data,
+        bool $hasMore,
+        ?string $nextCursor,
+    ): self {
         $self = new self();
 
         $self['data'] = $data;
         $self['hasMore'] = $hasMore;
+        $self['nextCursor'] = $nextCursor;
 
         return $self;
     }
@@ -78,6 +88,17 @@ final class SdkListResponse implements BaseModel
     {
         $self = clone $this;
         $self['hasMore'] = $hasMore;
+
+        return $self;
+    }
+
+    /**
+     * Send as `cursor` to get the next page. Null when this is the last page.
+     */
+    public function withNextCursor(?string $nextCursor): self
+    {
+        $self = clone $this;
+        $self['nextCursor'] = $nextCursor;
 
         return $self;
     }
