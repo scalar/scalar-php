@@ -53,7 +53,7 @@ interface ThemesContract
         ?string $description = null,
         ?string $name = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -76,7 +76,7 @@ interface ThemesContract
     public function delete(
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -89,5 +89,5 @@ interface ThemesContract
         string $slug,
         string $document,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

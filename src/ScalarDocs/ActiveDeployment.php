@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace ScalarSdk\ScalarDocs;
 
+use ScalarSdk\Core\Attributes\Optional;
 use ScalarSdk\Core\Attributes\Required;
 use ScalarSdk\Core\Concerns\SdkModel;
 use ScalarSdk\Core\Contracts\BaseModel;
 
 /**
  * @phpstan-type ActiveDeploymentShape = array{
- *   domain: string, publishedAt: int, uid: string
+ *   domain: string,
+ *   publishedAt: int,
+ *   uid: string,
+ *   searchForAgentsEnabled?: bool|null,
  * }
  */
 final class ActiveDeployment implements BaseModel
@@ -26,6 +30,9 @@ final class ActiveDeployment implements BaseModel
 
     #[Required]
     public string $uid;
+
+    #[Optional]
+    public ?bool $searchForAgentsEnabled;
 
     /**
      * `new ActiveDeployment()` is missing required properties by the API.
@@ -55,12 +62,16 @@ final class ActiveDeployment implements BaseModel
         string $domain,
         int $publishedAt,
         string $uid,
+        ?bool $searchForAgentsEnabled = null,
     ): self {
         $self = new self();
 
         $self['domain'] = $domain;
         $self['publishedAt'] = $publishedAt;
         $self['uid'] = $uid;
+
+        null !== $searchForAgentsEnabled && ($self['searchForAgentsEnabled'] =
+            $searchForAgentsEnabled);
 
         return $self;
     }
@@ -85,6 +96,14 @@ final class ActiveDeployment implements BaseModel
     {
         $self = clone $this;
         $self['uid'] = $uid;
+
+        return $self;
+    }
+
+    public function withSearchForAgentsEnabled(bool $searchForAgentsEnabled): self
+    {
+        $self = clone $this;
+        $self['searchForAgentsEnabled'] = $searchForAgentsEnabled;
 
         return $self;
     }

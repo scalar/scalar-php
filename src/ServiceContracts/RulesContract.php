@@ -46,7 +46,7 @@ interface RulesContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -59,7 +59,7 @@ interface RulesContract
         string $slug,
         string $namespace,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -76,7 +76,7 @@ interface RulesContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -128,5 +128,5 @@ interface RulesContract
         ?string $slug = null,
         ?string $title = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

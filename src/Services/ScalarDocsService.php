@@ -12,6 +12,7 @@ use ScalarSdk\ScalarDocs\DocsProject;
 use ScalarSdk\ScalarDocs\GithubProject;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\BitbucketRepository;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GithubRepository;
+use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GitlabRepository;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\Provider;
 use ScalarSdk\ScalarDocs\ScalarDocListProjectConfigResponse;
 use ScalarSdk\ScalarDocs\ScalarDocListProjectDomainResponse;
@@ -28,6 +29,7 @@ use ScalarSdk\ServiceContracts\ScalarDocsContract;
  *
  * @phpstan-import-type BitbucketRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\BitbucketRepository
  * @phpstan-import-type GithubRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GithubRepository
+ * @phpstan-import-type GitlabRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GitlabRepository
  * @phpstan-import-type CommitShaShape from \ScalarSdk\ScalarDocs\ScalarDocPublishProjectParams\CommitSha
  * @phpstan-import-type LoginPortalUIDShape from \ScalarSdk\ScalarDocs\ScalarDocUpdateProjectParams\LoginPortalUID
  * @phpstan-import-type RequestOpts from \ScalarSdk\RequestOptions
@@ -92,6 +94,7 @@ final class ScalarDocsService implements ScalarDocsContract
      * @param Provider|value-of<Provider> $provider
      * @param BitbucketRepository|BitbucketRepositoryShape $bitbucketRepository
      * @param GithubRepository|GithubRepositoryShape $githubRepository
+     * @param GitlabRepository|GitlabRepositoryShape $gitlabRepository
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -102,6 +105,7 @@ final class ScalarDocsService implements ScalarDocsContract
         BitbucketRepository|array|null $bitbucketRepository = null,
         ?bool $blank = null,
         GithubRepository|array|null $githubRepository = null,
+        GitlabRepository|array|null $gitlabRepository = null,
         ?bool $isPrivate = null,
         ?string $slug = null,
         RequestOptions|array|null $requestOptions = null,
@@ -112,6 +116,7 @@ final class ScalarDocsService implements ScalarDocsContract
             'bitbucketRepository' => $bitbucketRepository,
             'blank' => $blank,
             'githubRepository' => $githubRepository,
+            'gitlabRepository' => $gitlabRepository,
             'isPrivate' => $isPrivate,
             'slug' => $slug,
         ]);
@@ -137,7 +142,7 @@ final class ScalarDocsService implements ScalarDocsContract
     public function deleteProject(
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->deleteProject(
             $slug,
@@ -239,17 +244,19 @@ final class ScalarDocsService implements ScalarDocsContract
     /**
      * @api
      *
-     * List every docs project on the team.
+     * List the docs projects on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
      *
+     * @param string $cursor the `nextCursor` of the previous page, to continue after it
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function listProjects(
+        ?string $cursor = null,
         ?int $limit = null,
         RequestOptions|array|null $requestOptions = null,
     ): ScalarDocListProjectsResponse {
-        $params = Util::removeNulls(['limit' => $limit]);
+        $params = Util::removeNulls(['cursor' => $cursor, 'limit' => $limit]);
 
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->listProjects(
@@ -285,9 +292,11 @@ final class ScalarDocsService implements ScalarDocsContract
     /**
      * @api
      *
-     * Start a build and deploy. The returned `publishUid` identifies the publish record.
+     * Start a build and deploy of the tracked branch, of `commitSha`, or of the archive uploaded as `uploadUid`. The returned `publishUid` identifies the publish record.
      *
      * @param CommitShaShape $commitSha
+     * @param string $configPath The config file to build from, relative to the root of the repository or of the archive. For a repository it defaults to the path saved in the project's settings, otherwise to `scalar.config.json`.
+     * @param string $uploadUID Build the archive of an upload from `createDocsUpload` instead of the repository. An upload is published once, and sending the same request again returns the same publish, unless it failed or was cancelled. To publish again, open a new upload. When Scalar hosts the repository, a production publish also replaces the content of the tracked branch with the archive, and a preview leaves the branch alone. Not together with `commitSha`.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -297,12 +306,14 @@ final class ScalarDocsService implements ScalarDocsContract
         ?string $commitSha = null,
         ?string $configPath = null,
         ?bool $preview = null,
+        ?string $uploadUID = null,
         RequestOptions|array|null $requestOptions = null,
     ): ScalarDocPublishProjectResponse {
         $params = Util::removeNulls([
             'commitSha' => $commitSha,
             'configPath' => $configPath,
             'preview' => $preview,
+            'uploadUID' => $uploadUID,
         ]);
 
         // @phpstan-ignore-next-line argument.type
@@ -358,7 +369,7 @@ final class ScalarDocsService implements ScalarDocsContract
         ?string $loginPortalUID = null,
         ?string $name = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'accessGroups' => $accessGroups,
             'activeThemeID' => $activeThemeID,

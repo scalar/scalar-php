@@ -115,7 +115,7 @@ final class VersionRawService implements VersionRawContract
      * @param array{namespace: string, slug: string}|VersionDeleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -143,7 +143,7 @@ final class VersionRawService implements VersionRawContract
                 $semver,
             ],
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

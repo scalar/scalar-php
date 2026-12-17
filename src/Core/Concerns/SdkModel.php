@@ -53,6 +53,33 @@ trait SdkModel
     }
 
     /**
+     * Like {@link __unserialize()}, but for a raw API payload, whose keys are the API's property names
+     * rather than the PHP property names.
+     *
+     * The payload is decoded the way a response body is, so a key is renamed to its property's name
+     * at every depth: in this model and in every nested model, list and union it holds. A key no
+     * property is sent under is kept as an undocumented member. The decoded members are then filed
+     * the way `__unserialize` files them.
+     *
+     * @param array<string, mixed> $data
+     */
+    public function unserializeFromApiPayload(array $data): void
+    {
+        // Name translation is on by default: this is the state a response decode starts from.
+        $decoded = Conversion::coerce(
+            static::converter(),
+            value: $data,
+            state: new CoerceState(),
+        );
+
+        // A payload the converter does not read as this model (a list keyed `0`, `1`, … that names no
+        // property) comes back as it was, and is filed as given, like `__unserialize` would.
+        $this->__unserialize(
+            $decoded instanceof BaseModel ? $decoded->toProperties() : $data,
+        );
+    }
+
+    /**
      * @internal
      *
      * @return array<string, mixed>
@@ -189,8 +216,10 @@ trait SdkModel
             ),
         );
 
-        // @phpstan-ignore-next-line function.alreadyNarrowedType
-        if (property_exists($this, property: $offset)) {
+        // Keyed on the declared properties, not `property_exists`, which also matches this trait's own
+        // `$_data` and `$converter`: a payload member named `_data` would otherwise be assigned over the
+        // undocumented-member store, and the store unset when the assignment fails.
+        if (array_key_exists($offset, array: self::$converter->properties)) {
             try {
                 // @phpstan-ignore-next-line assign.propertyType
                 $this->{$offset} = $coerced;
@@ -216,8 +245,8 @@ trait SdkModel
     {
         $offset = self::offsetKey($offset);
 
-        // @phpstan-ignore-next-line function.alreadyNarrowedType
-        if (property_exists($this, property: $offset)) {
+        // Declared properties only, as in `offsetSet`: unsetting `_data` would drop the member store.
+        if (array_key_exists($offset, array: self::$converter->properties)) {
             unset($this->{$offset});
         }
 

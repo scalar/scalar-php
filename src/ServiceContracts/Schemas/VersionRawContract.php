@@ -56,7 +56,7 @@ interface VersionRawContract
      * @param array<string,mixed>|VersionDeleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

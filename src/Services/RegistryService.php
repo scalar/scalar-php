@@ -92,7 +92,7 @@ final class RegistryService implements RegistryContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'accessGroupSlug' => $accessGroupSlug,
@@ -118,6 +118,7 @@ final class RegistryService implements RegistryContract
      * @param string $document Body param
      * @param string $version Body param
      * @param bool $force Body param
+     * @param bool $isCurrent Body param: Make this the current version of the document or, for a tagged version such as `1.0.0-beta`, of that tag only. Defaults to true; send false to add the version without making it current. Either way, linked SDKs build a new untagged version, and those builds can become current and sync to their repositories.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -128,6 +129,7 @@ final class RegistryService implements RegistryContract
         string $document,
         string $version,
         ?bool $force = null,
+        ?bool $isCurrent = null,
         RequestOptions|array|null $requestOptions = null,
     ): ManagedDocVersion {
         $params = Util::removeNulls([
@@ -135,6 +137,7 @@ final class RegistryService implements RegistryContract
             'document' => $document,
             'version' => $version,
             'force' => $force,
+            'isCurrent' => $isCurrent,
         ]);
 
         // @phpstan-ignore-next-line argument.type
@@ -160,7 +163,7 @@ final class RegistryService implements RegistryContract
         string $slug,
         string $namespace,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['namespace' => $namespace]);
 
         // @phpstan-ignore-next-line argument.type
@@ -190,7 +193,7 @@ final class RegistryService implements RegistryContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'accessGroupSlug' => $accessGroupSlug,
@@ -220,7 +223,7 @@ final class RegistryService implements RegistryContract
         string $namespace,
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'slug' => $slug,
@@ -363,7 +366,7 @@ final class RegistryService implements RegistryContract
         ?string $ruleset = null,
         ?string $title = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'description' => $description,

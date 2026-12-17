@@ -38,7 +38,7 @@ final class AccessGroupRawService implements AccessGroupRawContract
      * }|AccessGroupCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -60,7 +60,7 @@ final class AccessGroupRawService implements AccessGroupRawContract
             path: ['v1/schemas/%1$s/%2$s/access-group', $namespace, $slug],
             body: (object) array_diff_key($parsed, array_flip(['namespace'])),
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -75,7 +75,7 @@ final class AccessGroupRawService implements AccessGroupRawContract
      * }|AccessGroupDeleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -97,7 +97,7 @@ final class AccessGroupRawService implements AccessGroupRawContract
             path: ['v1/schemas/%1$s/%2$s/access-group', $namespace, $slug],
             body: (object) array_diff_key($parsed, array_flip(['namespace'])),
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

@@ -26,7 +26,7 @@ interface MembersContract
         string $uid,
         Role|string $role,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -47,5 +47,5 @@ interface MembersContract
     public function delete(
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

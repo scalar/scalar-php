@@ -49,7 +49,7 @@ interface RepositoriesContract
         \ScalarSdk\Language|string $language,
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -82,5 +82,5 @@ interface RepositoriesContract
         ?string $tag = null,
         ?string $tapRepo = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

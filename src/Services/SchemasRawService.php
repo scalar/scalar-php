@@ -81,7 +81,7 @@ final class SchemasRawService implements SchemasRawContract
      * }|SchemaUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -103,7 +103,7 @@ final class SchemasRawService implements SchemasRawContract
             path: ['v1/schemas/%1$s/%2$s', $namespace, $slug],
             body: (object) array_diff_key($parsed, array_flip(['namespace'])),
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -139,7 +139,7 @@ final class SchemasRawService implements SchemasRawContract
      * @param array{namespace: string}|SchemaDeleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -160,7 +160,7 @@ final class SchemasRawService implements SchemasRawContract
             method: 'delete',
             path: ['v1/schemas/%1$s/%2$s', $namespace, $slug],
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

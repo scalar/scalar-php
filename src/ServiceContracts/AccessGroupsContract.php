@@ -52,7 +52,7 @@ interface AccessGroupsContract
         ?string $name = null,
         ?string $slug = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -64,5 +64,5 @@ interface AccessGroupsContract
     public function delete(
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

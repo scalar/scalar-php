@@ -25,7 +25,7 @@ interface VersionsContract
         string $version,
         mixed $apiVersion = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -38,5 +38,5 @@ interface VersionsContract
         string $version,
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

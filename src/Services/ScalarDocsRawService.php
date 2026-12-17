@@ -15,6 +15,7 @@ use ScalarSdk\ScalarDocs\ScalarDocCreateGuideParams;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\BitbucketRepository;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GithubRepository;
+use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GitlabRepository;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\Provider;
 use ScalarSdk\ScalarDocs\ScalarDocListProjectConfigParams;
 use ScalarSdk\ScalarDocs\ScalarDocListProjectConfigResponse;
@@ -36,6 +37,7 @@ use ScalarSdk\ServiceContracts\ScalarDocsRawContract;
  *
  * @phpstan-import-type BitbucketRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\BitbucketRepository
  * @phpstan-import-type GithubRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GithubRepository
+ * @phpstan-import-type GitlabRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GitlabRepository
  * @phpstan-import-type CommitShaShape from \ScalarSdk\ScalarDocs\ScalarDocPublishProjectParams\CommitSha
  * @phpstan-import-type LoginPortalUIDShape from \ScalarSdk\ScalarDocs\ScalarDocUpdateProjectParams\LoginPortalUID
  * @phpstan-import-type RequestOpts from \ScalarSdk\RequestOptions
@@ -98,6 +100,7 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
      *   bitbucketRepository?: BitbucketRepository|BitbucketRepositoryShape,
      *   blank?: bool,
      *   githubRepository?: GithubRepository|GithubRepositoryShape,
+     *   gitlabRepository?: GitlabRepository|GitlabRepositoryShape,
      *   isPrivate?: bool,
      *   slug?: string,
      * }|ScalarDocCreateProjectParams $params
@@ -133,7 +136,7 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -146,7 +149,7 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
             method: 'delete',
             path: ['v1/docs/%1$s', $slug],
             options: $requestOptions,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -255,9 +258,9 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
     /**
      * @api
      *
-     * List every docs project on the team.
+     * List the docs projects on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
      *
-     * @param array{limit?: int}|ScalarDocListProjectsParams $params
+     * @param array{cursor?: string, limit?: int}|ScalarDocListProjectsParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<ScalarDocListProjectsResponse>
@@ -310,10 +313,13 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
     /**
      * @api
      *
-     * Start a build and deploy. The returned `publishUid` identifies the publish record.
+     * Start a build and deploy of the tracked branch, of `commitSha`, or of the archive uploaded as `uploadUid`. The returned `publishUid` identifies the publish record.
      *
      * @param array{
-     *   commitSha?: CommitShaShape, configPath?: string, preview?: bool
+     *   commitSha?: CommitShaShape,
+     *   configPath?: string,
+     *   preview?: bool,
+     *   uploadUID?: string,
      * }|ScalarDocPublishProjectParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -381,7 +387,7 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
      * }|ScalarDocUpdateProjectParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -401,7 +407,7 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
             path: ['v1/docs/%1$s', $slug],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 

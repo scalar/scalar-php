@@ -177,14 +177,36 @@ final class Util
         return $callback($mapped);
     }
 
-    public static function removeNulls(mixed $value): mixed
+    /**
+     * Drops every null member of an object-shaped array, at any depth. A top-level member named in
+     * `$keep` is kept as an explicit null instead, in its place: a required member whose only value
+     * is null, which the body would be invalid without.
+     *
+     * @param list<string> $keep
+     */
+    public static function removeNulls(mixed $value, array $keep = []): mixed
     {
-        $mapped = self::mapRecursive(static fn($vs) => is_array($vs)
-            && !array_is_list($vs)
-                ? array_filter($vs, callback: static fn($v) => !is_null($v))
-                : $vs, value: $value);
+        $filter = static fn($vs) => is_array($vs) && !array_is_list($vs)
+            ? array_filter($vs, callback: static fn($v) => !is_null($v))
+            : $vs;
+        if ([] === $keep || !is_array($value)) {
+            return self::mapRecursive($filter, value: $value);
+        }
 
-        return $mapped;
+        // Only the top level honours `$keep`: every nested value is filtered as usual below.
+        $kept = [];
+        foreach ($value as $key => $item) {
+            if (is_null($item)) {
+                if (in_array($key, haystack: $keep, strict: true)) {
+                    $kept[$key] = null;
+                }
+
+                continue;
+            }
+            $kept[$key] = self::mapRecursive($filter, value: $item);
+        }
+
+        return $kept;
     }
 
     /**
@@ -880,6 +902,22 @@ final class Util
         }
 
         $contentType = $req->getHeaderLine('Content-Type');
+        // A raw upload's `FileParam` is the body itself: its bytes go out as they are, streamed from
+        // its resource rather than read into memory first. A multipart body encodes it as a part
+        // below, and a JSON body never holds one whole.
+        if (
+            $body instanceof FileParam
+            && !preg_match(self::JSON_CONTENT_TYPE, $contentType)
+            && !preg_match('/^multipart\/form-data/', $contentType)
+        ) {
+            return self::withFileBody(
+                $factory,
+                req: $req,
+                file: $body,
+                contentType: $contentType,
+            );
+        }
+
         if (preg_match(self::JSON_CONTENT_TYPE, $contentType)) {
             if (is_array($body) || is_object($body)) {
                 $encoded = json_encode($body, flags: self::JSON_ENCODE_FLAGS);
@@ -932,6 +970,70 @@ final class Util
         }
 
         return $req;
+    }
+
+    /**
+     * @internal
+     *
+     * A guard that detaches `$stream` once the guard is released, so the resource it wraps outlives
+     * it: a PSR-7 stream closes its resource on destruction, which for a caller's own handle (a
+     * `FileParam` read as a raw body) would close a file the caller still holds. Holding the guard
+     * in a local ties the detach to leaving that scope, by a return or a throw alike.
+     */
+    public static function detachOnRelease(StreamInterface $stream): object
+    {
+        return new class($stream) {
+            public function __construct(
+                private StreamInterface $stream,
+            ) {}
+
+            public function __destruct()
+            {
+                $this->stream->detach();
+            }
+        };
+    }
+
+    /**
+     * @internal
+     *
+     * Sends a `FileParam` as the whole request body: its resource wrapped as the request's stream, so
+     * a large file is read by the transport as it sends, or its string as is.
+     *
+     * The operation's declared `Content-Type` wins. Only where it accepts any type (none, the full
+     * wildcard, or a range such as `image/*` the file's own type falls in) is the file's own type sent
+     * instead, since a media range is no type a server can decode by and the file says what it holds.
+     *
+     * @throws \InvalidArgumentException when the file's own content type, sent as the header, holds a control character
+     */
+    private static function withFileBody(
+        StreamFactoryInterface $factory,
+        RequestInterface $req,
+        FileParam $file,
+        string $contentType,
+    ): RequestInterface {
+        $declared = strtolower(trim(explode(';', $contentType, 2)[0]));
+        $own = strtolower(trim(explode(';', $file->contentType, 2)[0]));
+        $inRange =
+            str_ends_with($declared, '/*')
+            && str_starts_with($own, substr($declared, 0, -1));
+        if ('' === $declared || '*/*' === $declared || $inRange) {
+            // Checked before the resource is wrapped: a stream dropped by this throw would close the
+            // caller's handle on its way out.
+            /** @var RequestInterface */
+            $req = $req->withHeader(
+                'Content-Type',
+                self::partContentType($file->contentType),
+            );
+        }
+
+        $data = $file->data;
+        $stream = is_resource($data)
+            ? $factory->createStreamFromResource($data)
+            : $factory->createStream($data);
+
+        /** @var RequestInterface */
+        return $req->withBody($stream);
     }
 
     /**
@@ -1165,9 +1267,9 @@ final class Util
     /**
      * @internal
      *
-     * A part's `Content-Type`, refused when it carries a control character: the value is the caller's
-     * (`FileParam`'s content type) and is written into the part's headers as is, so a CR or LF would
-     * end the header and start one of the caller's choosing.
+     * A `FileParam`'s `Content-Type`, refused when it carries a control character: the value is the
+     * caller's and is written into a multipart part's headers, or the raw request's, as is, so a CR or
+     * LF would end the header and start one of the caller's choosing.
      *
      * @throws \InvalidArgumentException
      */
@@ -1175,7 +1277,7 @@ final class Util
     {
         if (1 === preg_match('/[\x00-\x1F\x7F]/', $contentType)) {
             throw new \InvalidArgumentException(
-                'A multipart content type must not contain control characters.',
+                'A file content type must not contain control characters.',
             );
         }
 

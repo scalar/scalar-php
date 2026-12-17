@@ -97,6 +97,7 @@ final class RegistryServiceTest extends SmokeTestCase
                     document: '{"openapi":"3.1.0","info":{"title":"Acme API","version":"1.2.0"},"paths":{}}',
                     version: '1.2.0',
                     force: false,
+                    isCurrent: true,
                 );
             },
         );

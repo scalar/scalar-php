@@ -32,7 +32,9 @@ use ScalarSdk\Core\Contracts\BaseModel;
  *   uid: string,
  *   updatedAt: int,
  *   userInfoHookURL: string,
+ *   privacyRevision?: string|null,
  *   repository?: null|GithubProjectRepository|GithubProjectRepositoryShape,
+ *   signInExpirySeconds?: int|null,
  *   typesenseID?: float|null,
  *   userInfoHookSecretUID?: string|null,
  * }
@@ -96,8 +98,14 @@ final class GithubProject implements BaseModel
     #[Required('userInfoHookUrl')]
     public string $userInfoHookURL;
 
+    #[Optional]
+    public ?string $privacyRevision;
+
     #[Optional(nullable: true)]
     public ?GithubProjectRepository $repository;
+
+    #[Optional(nullable: true)]
+    public ?int $signInExpirySeconds;
 
     #[Optional('typesenseId')]
     public ?float $typesenseID;
@@ -188,7 +196,9 @@ final class GithubProject implements BaseModel
         string $uid,
         int $updatedAt,
         string $userInfoHookURL,
+        ?string $privacyRevision = null,
         GithubProjectRepository|array|null $repository = null,
+        ?int $signInExpirySeconds = null,
         ?float $typesenseID = null,
         ?string $userInfoHookSecretUID = null,
     ): self {
@@ -213,7 +223,11 @@ final class GithubProject implements BaseModel
         $self['updatedAt'] = $updatedAt;
         $self['userInfoHookURL'] = $userInfoHookURL;
 
+        null !== $privacyRevision && ($self['privacyRevision'] =
+            $privacyRevision);
         null !== $repository && ($self['repository'] = $repository);
+        null !== $signInExpirySeconds && ($self['signInExpirySeconds'] =
+            $signInExpirySeconds);
         null !== $typesenseID && ($self['typesenseID'] = $typesenseID);
         null !== $userInfoHookSecretUID && ($self['userInfoHookSecretUID'] =
             $userInfoHookSecretUID);
@@ -368,6 +382,14 @@ final class GithubProject implements BaseModel
         return $self;
     }
 
+    public function withPrivacyRevision(string $privacyRevision): self
+    {
+        $self = clone $this;
+        $self['privacyRevision'] = $privacyRevision;
+
+        return $self;
+    }
+
     /**
      * @param GithubProjectRepository|GithubProjectRepositoryShape|null $repository
      */
@@ -375,6 +397,14 @@ final class GithubProject implements BaseModel
     {
         $self = clone $this;
         $self['repository'] = $repository;
+
+        return $self;
+    }
+
+    public function withSignInExpirySeconds(?int $signInExpirySeconds): self
+    {
+        $self = clone $this;
+        $self['signInExpirySeconds'] = $signInExpirySeconds;
 
         return $self;
     }

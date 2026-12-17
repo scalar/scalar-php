@@ -80,7 +80,7 @@ final class RepositoriesRawService implements RepositoriesRawContract
      * @param array{uid: string}|RepositoryUnlinkParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -101,7 +101,7 @@ final class RepositoriesRawService implements RepositoriesRawContract
             method: 'delete',
             path: ['v1/sdks/%1$s/repositories/%2$s', $uid, $language],
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -125,7 +125,7 @@ final class RepositoriesRawService implements RepositoriesRawContract
      * }|RepositoryUpdatePublishingParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -151,7 +151,7 @@ final class RepositoriesRawService implements RepositoriesRawContract
             ],
             body: (object) array_diff_key($parsed, array_flip(['uid'])),
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

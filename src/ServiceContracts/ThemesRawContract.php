@@ -53,7 +53,7 @@ interface ThemesRawContract
      * @param array<string,mixed>|ThemeUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -79,7 +79,7 @@ interface ThemesRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -94,7 +94,7 @@ interface ThemesRawContract
      * @param array<string,mixed>|ThemeReplaceDocumentParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

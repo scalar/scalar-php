@@ -36,7 +36,7 @@ final class MembersRawService implements MembersRawContract
      * @param array{role: Role|value-of<Role>}|MemberUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -56,7 +56,7 @@ final class MembersRawService implements MembersRawContract
             path: ['v1/teams/members/%1$s', $uid],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -89,7 +89,7 @@ final class MembersRawService implements MembersRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -102,7 +102,7 @@ final class MembersRawService implements MembersRawContract
             method: 'delete',
             path: ['v1/teams/members/%1$s', $uid],
             options: $requestOptions,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

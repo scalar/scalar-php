@@ -65,7 +65,7 @@ final class AuthenticationRawService implements AuthenticationRawContract
     /**
      * @api
      *
-     * Get the authenticated user, including their available teams and theme.
+     * Get the authenticated user, including their available teams and theme, and the team and role this token acts with.
      *
      * @param RequestOpts|null $requestOptions
      *

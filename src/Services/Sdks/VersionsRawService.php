@@ -35,7 +35,7 @@ final class VersionsRawService implements VersionsRawContract
      * @param array{version: string, apiVersion?: mixed}|VersionCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -55,7 +55,7 @@ final class VersionsRawService implements VersionsRawContract
             path: ['v1/sdks/%1$s/versions', $uid],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -67,7 +67,7 @@ final class VersionsRawService implements VersionsRawContract
      * @param array{uid: string}|VersionDeleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -88,7 +88,7 @@ final class VersionsRawService implements VersionsRawContract
             method: 'delete',
             path: ['v1/sdks/%1$s/versions/%2$s', $uid, $version],
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

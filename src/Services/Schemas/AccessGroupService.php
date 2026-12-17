@@ -48,7 +48,7 @@ final class AccessGroupService implements AccessGroupContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'accessGroupSlug' => $accessGroupSlug,
@@ -81,7 +81,7 @@ final class AccessGroupService implements AccessGroupContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'accessGroupSlug' => $accessGroupSlug,

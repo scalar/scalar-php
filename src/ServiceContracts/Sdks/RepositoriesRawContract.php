@@ -41,7 +41,7 @@ interface RepositoriesRawContract
      * @param array<string,mixed>|RepositoryUnlinkParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -58,7 +58,7 @@ interface RepositoriesRawContract
      * @param array<string,mixed>|RepositoryUpdatePublishingParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

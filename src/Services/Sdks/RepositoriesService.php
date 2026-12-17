@@ -89,7 +89,7 @@ final class RepositoriesService implements RepositoriesContract
         \ScalarSdk\Language|string $language,
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['uid' => $uid]);
 
         // @phpstan-ignore-next-line argument.type
@@ -135,7 +135,7 @@ final class RepositoriesService implements RepositoriesContract
         ?string $tag = null,
         ?string $tapRepo = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'uid' => $uid,
             'publishOnMerge' => $publishOnMerge,
