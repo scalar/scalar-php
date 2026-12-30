@@ -11,4 +11,6 @@ enum Provider: string
     case GITHUB = 'github';
 
     case BITBUCKET = 'bitbucket';
+
+    case GITLAB = 'gitlab';
 }

@@ -103,7 +103,7 @@ final class LoginPortalsRawService implements LoginPortalsRawContract
      * @param array{title?: string}|LoginPortalUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -123,7 +123,7 @@ final class LoginPortalsRawService implements LoginPortalsRawContract
             path: ['v1/login-portals/%1$s', $slug],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -156,7 +156,7 @@ final class LoginPortalsRawService implements LoginPortalsRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -169,7 +169,7 @@ final class LoginPortalsRawService implements LoginPortalsRawContract
             method: 'delete',
             path: ['v1/login-portals/%1$s', $slug],
             options: $requestOptions,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

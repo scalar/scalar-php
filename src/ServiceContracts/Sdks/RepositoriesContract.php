@@ -20,18 +20,18 @@ interface RepositoriesContract
     /**
      * @api
      *
-     * @param string $baseBranch Release promote branch. Platform-managed branches such as scalar-next and scalar-generated are reserved.
      * @param Language|value-of<Language> $language
-     * @param Promotion|value-of<Promotion> $promotion Controls when a build becomes current and syncs to GitHub. Omit to preserve the saved policy.
+     * @param string $baseBranch release promote branch, which cannot be a platform-managed one such as scalar-next or scalar-generated; omit to keep the branch the config declares, or `main` when it declares none or a platform-managed one
+     * @param Promotion|value-of<Promotion> $promotion Controls when a build becomes current and syncs to GitHub. The target follows the team's production policy unless it sets its own; a value equal to the team's is not stored. Omit to keep the current setting.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function link(
         string $uid,
-        string $baseBranch,
         Language|string $language,
         int $repositoryID,
+        ?string $baseBranch = null,
         ?string $prereleaseType = null,
         Promotion|string|null $promotion = null,
         RequestOptions|array|null $requestOptions = null,
@@ -40,21 +40,21 @@ interface RepositoriesContract
     /**
      * @api
      *
-     * @param \ScalarSdk\Language|value-of<\ScalarSdk\Language> $language
+     * @param \ScalarSdk\Sdks\Repositories\RepositoryUnlinkParams\Language|value-of<\ScalarSdk\Sdks\Repositories\RepositoryUnlinkParams\Language> $language
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function unlink(
-        \ScalarSdk\Language|string $language,
+        \ScalarSdk\Sdks\Repositories\RepositoryUnlinkParams\Language|string $language,
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
      *
-     * @param \ScalarSdk\Language|value-of<\ScalarSdk\Language> $language Path param
+     * @param \ScalarSdk\Sdks\Repositories\RepositoryUpdatePublishingParams\Language|value-of<\ScalarSdk\Sdks\Repositories\RepositoryUpdatePublishingParams\Language> $language Path param
      * @param string $uid Path param
      * @param bool $publishOnMerge Body param
      * @param Access|value-of<Access> $access Body param
@@ -70,7 +70,7 @@ interface RepositoriesContract
      * @throws APIException
      */
     public function updatePublishing(
-        \ScalarSdk\Language|string $language,
+        \ScalarSdk\Sdks\Repositories\RepositoryUpdatePublishingParams\Language|string $language,
         string $uid,
         bool $publishOnMerge,
         Access|string|null $access = null,
@@ -82,5 +82,5 @@ interface RepositoriesContract
         ?string $tag = null,
         ?string $tapRepo = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

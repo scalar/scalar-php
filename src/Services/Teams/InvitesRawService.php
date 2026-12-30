@@ -34,7 +34,7 @@ final class InvitesRawService implements InvitesRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -47,7 +47,7 @@ final class InvitesRawService implements InvitesRawContract
             method: 'delete',
             path: ['v1/teams/invites/%1$s', $uid],
             options: $requestOptions,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -61,7 +61,7 @@ final class InvitesRawService implements InvitesRawContract
      * }|InviteMemberParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -80,7 +80,7 @@ final class InvitesRawService implements InvitesRawContract
             path: 'v1/teams/invites',
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -91,7 +91,7 @@ final class InvitesRawService implements InvitesRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -104,7 +104,7 @@ final class InvitesRawService implements InvitesRawContract
             method: 'patch',
             path: ['v1/teams/invites/%1$s', $uid],
             options: $requestOptions,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

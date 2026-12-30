@@ -44,7 +44,7 @@ final class InvitesService implements InvitesContract
     public function cancel(
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->cancel($uid, requestOptions: $requestOptions);
 
@@ -65,7 +65,7 @@ final class InvitesService implements InvitesContract
         string $email,
         Role|string $role,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['email' => $email, 'role' => $role]);
 
         // @phpstan-ignore-next-line argument.type
@@ -89,7 +89,7 @@ final class InvitesService implements InvitesContract
     public function resend(
         string $uid,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->resend($uid, requestOptions: $requestOptions);
 

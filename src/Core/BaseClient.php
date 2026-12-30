@@ -60,6 +60,8 @@ abstract class BaseClient
      */
     public function __construct(
         protected array $headers,
+        // A base URL can carry `user:pass@` userinfo; the attribute keeps it out of a trace's arguments.
+        #[\SensitiveParameter]
         string $baseUrl,
         protected ?string $idempotencyHeader = null,
         protected RequestOptions $options = new RequestOptions(),
@@ -1098,6 +1100,14 @@ abstract class BaseClient
             $data->rewind();
         }
         $sent = Util::withSetBody($opts->streamFactory, req: $req, body: $data);
+        // A `FileParam`'s resource is the caller's handle, which `withSetBody` wraps in a PSR-7 stream
+        // that closes it once released. The guard detaches that stream when this attempt is left,
+        // however it is left (a response, a redirect, or a throw from a middleware or a log sink), so
+        // the handle stays open for the caller to read again or close, as the multipart and
+        // signed-upload paths leave it.
+        $borrowed = $data instanceof FileParam && is_resource($data->data)
+            ? Util::detachOnRelease($sent->getBody())
+            : null;
 
         // Whether the response streams is read from the request, not from the transporter's type: a
         // plain client set as `streamingTransporter` still streams, and the wrapper only unwraps.

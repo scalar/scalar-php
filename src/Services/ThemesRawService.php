@@ -97,7 +97,7 @@ final class ThemesRawService implements ThemesRawContract
      * @param array{description?: string, name?: string}|ThemeUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -117,7 +117,7 @@ final class ThemesRawService implements ThemesRawContract
             path: ['v1/themes/%1$s', $slug],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -150,7 +150,7 @@ final class ThemesRawService implements ThemesRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -163,7 +163,7 @@ final class ThemesRawService implements ThemesRawContract
             method: 'delete',
             path: ['v1/themes/%1$s', $slug],
             options: $requestOptions,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -175,7 +175,7 @@ final class ThemesRawService implements ThemesRawContract
      * @param array{document: string}|ThemeReplaceDocumentParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -195,7 +195,7 @@ final class ThemesRawService implements ThemesRawContract
             path: ['v1/themes/%1$s', $slug],
             body: (object) $parsed,
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

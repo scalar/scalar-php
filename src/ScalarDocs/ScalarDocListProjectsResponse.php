@@ -12,7 +12,9 @@ use ScalarSdk\Core\Contracts\BaseModel;
  * @phpstan-import-type DocsProjectShape from \ScalarSdk\ScalarDocs\DocsProject
  *
  * @phpstan-type ScalarDocListProjectsResponseShape = array{
- *   data: list<DocsProject|DocsProjectShape>, hasMore: bool
+ *   data: list<DocsProject|DocsProjectShape>,
+ *   hasMore: bool,
+ *   nextCursor: string|null,
  * }
  */
 final class ScalarDocListProjectsResponse implements BaseModel
@@ -28,17 +30,26 @@ final class ScalarDocListProjectsResponse implements BaseModel
     public bool $hasMore;
 
     /**
+     * Send as `cursor` to get the next page. Null when this is the last page.
+     */
+    #[Required]
+    public ?string $nextCursor;
+
+    /**
      * `new ScalarDocListProjectsResponse()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * ScalarDocListProjectsResponse::with(data: ..., hasMore: ...)
+     * ScalarDocListProjectsResponse::with(data: ..., hasMore: ..., nextCursor: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new ScalarDocListProjectsResponse)->withData(...)->withHasMore(...)
+     * (new ScalarDocListProjectsResponse)
+     *   ->withData(...)
+     *   ->withHasMore(...)
+     *   ->withNextCursor(...)
      * ```
      */
     public function __construct()
@@ -53,12 +64,16 @@ final class ScalarDocListProjectsResponse implements BaseModel
      *
      * @param list<DocsProject|DocsProjectShape> $data
      */
-    public static function with(array $data, bool $hasMore): self
-    {
+    public static function with(
+        array $data,
+        bool $hasMore,
+        ?string $nextCursor,
+    ): self {
         $self = new self();
 
         $self['data'] = $data;
         $self['hasMore'] = $hasMore;
+        $self['nextCursor'] = $nextCursor;
 
         return $self;
     }
@@ -78,6 +93,17 @@ final class ScalarDocListProjectsResponse implements BaseModel
     {
         $self = clone $this;
         $self['hasMore'] = $hasMore;
+
+        return $self;
+    }
+
+    /**
+     * Send as `cursor` to get the next page. Null when this is the last page.
+     */
+    public function withNextCursor(?string $nextCursor): self
+    {
+        $self = clone $this;
+        $self['nextCursor'] = $nextCursor;
 
         return $self;
     }

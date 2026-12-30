@@ -51,7 +51,7 @@ interface SchemasContract
         ?bool $isPrivate = null,
         ?string $title = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -78,5 +78,5 @@ interface SchemasContract
         string $slug,
         string $namespace,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

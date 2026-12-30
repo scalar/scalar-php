@@ -106,7 +106,7 @@ final class SchemasService implements SchemasContract
         ?bool $isPrivate = null,
         ?string $title = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'description' => $description,
@@ -161,7 +161,7 @@ final class SchemasService implements SchemasContract
         string $slug,
         string $namespace,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['namespace' => $namespace]);
 
         // @phpstan-ignore-next-line argument.type

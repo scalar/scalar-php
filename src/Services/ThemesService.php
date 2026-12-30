@@ -101,7 +101,7 @@ final class ThemesService implements ThemesContract
         ?string $description = null,
         ?string $name = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'description' => $description,
             'name' => $name,
@@ -148,7 +148,7 @@ final class ThemesService implements ThemesContract
     public function delete(
         string $slug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->delete($slug, requestOptions: $requestOptions);
 
@@ -168,7 +168,7 @@ final class ThemesService implements ThemesContract
         string $slug,
         string $document,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['document' => $document]);
 
         // @phpstan-ignore-next-line argument.type

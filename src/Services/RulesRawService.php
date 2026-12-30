@@ -83,7 +83,7 @@ final class RulesRawService implements RulesRawContract
      * }|RuleCreateRulesetAccessGroupParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -105,7 +105,7 @@ final class RulesRawService implements RulesRawContract
             path: ['v1/rulesets/%1$s/%2$s/access-group', $namespace, $slug],
             body: (object) array_diff_key($parsed, array_flip(['namespace'])),
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -117,7 +117,7 @@ final class RulesRawService implements RulesRawContract
      * @param array{namespace: string}|RuleDeleteRulesetParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -138,7 +138,7 @@ final class RulesRawService implements RulesRawContract
             method: 'delete',
             path: ['v1/rulesets/%1$s/%2$s', $namespace, $slug],
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -153,7 +153,7 @@ final class RulesRawService implements RulesRawContract
      * }|RuleDeleteRulesetAccessGroupParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -175,7 +175,7 @@ final class RulesRawService implements RulesRawContract
             path: ['v1/rulesets/%1$s/%2$s/access-group', $namespace, $slug],
             body: (object) array_diff_key($parsed, array_flip(['namespace'])),
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 
@@ -253,7 +253,7 @@ final class RulesRawService implements RulesRawContract
      * }|RuleUpdateRulesetParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -278,7 +278,7 @@ final class RulesRawService implements RulesRawContract
                 array_flip(['pathnamespace']),
             ),
             options: $options,
-            convert: 'mixed',
+            convert: 'null',
         );
     }
 }

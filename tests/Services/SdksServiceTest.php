@@ -106,7 +106,12 @@ final class SdksServiceTest extends SmokeTestCase
             'list',
             '/v1/sdks',
             static function (Client $client): void {
-                $client->sdks->list(limit: 20);
+                $client->sdks->list(
+                    cursor: 'UakgbKJ5m9gl0JDMbcJqL',
+                    limit: 20,
+                    namespace: 'acme',
+                    slug: 'acme-api',
+                );
             },
         );
     }
@@ -144,6 +149,7 @@ final class SdksServiceTest extends SmokeTestCase
             static function (Client $client): void {
                 $client->sdks->build(
                     'UakgbKJ5m9gl0JDMbcJqL',
+                    config: '{"targets":{"typescript":{"packageName":"@acme/sdk"}}}',
                     customCodeRef: 'scalar-next',
                     languages: ['typescript'],
                     version: '1.2.0',

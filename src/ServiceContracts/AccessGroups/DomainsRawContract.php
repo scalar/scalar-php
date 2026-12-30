@@ -21,7 +21,7 @@ interface DomainsRawContract
      * @param array<string,mixed>|DomainCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -37,7 +37,7 @@ interface DomainsRawContract
      * @param array<string,mixed>|DomainDeleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

@@ -44,7 +44,7 @@ final class DomainsService implements DomainsContract
         string $slug,
         string $domain,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['domain' => $domain]);
 
         // @phpstan-ignore-next-line argument.type
@@ -70,7 +70,7 @@ final class DomainsService implements DomainsContract
         string $slug,
         string $domain,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['domain' => $domain]);
 
         // @phpstan-ignore-next-line argument.type

@@ -286,6 +286,7 @@ $response = $client->registry->createAPIDocumentVersion(
     document: '{"openapi":"3.1.0","info":{"title":"Acme API","version":"1.2.0"},"paths":{}}',
     version: '1.2.0',
     force: false,
+    isCurrent: true,
 );
 
 var_dump($response);
@@ -1049,7 +1050,7 @@ var_dump($response);
 
 ### List all docs projects
 
-List every docs project on the team.
+List the docs projects on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
 
 | Direction | Type |
 | --- | --- |
@@ -1079,6 +1080,7 @@ $response = $client->scalarDocs->createProject(
     ],
     blank: true,
     githubRepository: ['installationId' => 84, 'repoId' => 123456789],
+    gitlabRepository: ['id' => 278964],
     isPrivate: false,
     slug: 'acme-api',
 );
@@ -1114,6 +1116,7 @@ $response = $client->scalarDocs->updateProject(
     isPrivate: false,
     loginPortalUID: 'xxxxx',
     name: 'Acme Documentation',
+    promotion: 'manual',
 );
 
 var_dump($response);
@@ -1131,7 +1134,7 @@ var_dump($response);
 
 ### Publish a docs project
 
-Start a build and deploy. The returned `publishUid` identifies the publish record.
+Start a build and deploy of the tracked branch, of `commitSha`, or of the archive uploaded as `uploadUid`. The returned `publishUid` identifies the publish record.
 
 | Direction | Type |
 | --- | --- |
@@ -1143,6 +1146,7 @@ $response = $client->scalarDocs->publishProject(
     commitSha: '',
     configPath: 'scalar.config.json',
     preview: false,
+    uploadUID: 'x',
 );
 
 var_dump($response);
@@ -1239,7 +1243,7 @@ var_dump($response);
 
 ### Get current user
 
-Get the authenticated user, including their available teams and theme.
+Get the authenticated user, including their available teams and theme, and the team and role this token acts with.
 
 ```php
 $response = $client->authentication->listCurrentUser();
@@ -1253,7 +1257,7 @@ SDKs
 
 ### List all SDKs
 
-List every SDK on the team. `targets` are the languages its config declares, which the next build builds. `current` (the version label per language a request without a version serves) and each version label’s `languages`, highest label first, are what is served, and can include a language a later config dropped: a version keeps the languages its builds produced. Also returns the `currentVersion` and `latestVersion` tags.
+List the SDKs on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one. `namespace` and `slug` narrow the list to the SDKs that have them. `targets` are the languages its config declares, which the next build builds. `current` (the version label per language a request without a version serves) and each version label’s `languages`, highest label first, are what is served, and can include a language a later config dropped: a version keeps the languages its builds produced. Also returns the `currentVersion` and `latestVersion` tags.
 
 | Direction | Type |
 | --- | --- |
@@ -1298,7 +1302,7 @@ var_dump($response);
 
 ### Update an SDK
 
-Update SDK metadata, its linked API, or its JSON-string config. Targets using native GitHub delivery need separate repositories; delivery writes each package at the repository root. Sharing a repository across language targets in this SDK and using reserved promote branches are rejected before config saves.
+Update SDK metadata, its linked API, or its JSON-string config. Targets using native GitHub delivery need separate repositories; delivery writes each package at the repository root. Sharing a repository across language targets in this SDK and using reserved promote branches are rejected before config saves. A `config` replaces the whole saved one, so send it complete: a language sent without its `destinations`, `promotion` and `publish` is unlinked from its repository, takes the team's policy for production and is no longer published.
 
 | Direction | Type |
 | --- | --- |
@@ -1330,7 +1334,7 @@ var_dump($response);
 
 ### Build an SDK
 
-Start a build with the SDK's saved config. Every input is optional: `version` is the version of the linked API description to build (default: its latest version), `customCodeRef` the branch, tag or commit each language merges as custom code (default: each language's `scalar-next` branch), and `languages` the languages to build (default: every language the config declares). The response names the version built. A 503 means the custom code could not be read from GitHub and nothing was built; try again.
+Start a build with the SDK's saved config, or with the `config` sent. Every input is optional: `version` is the version of the linked API description to build (default: its latest version), `customCodeRef` the branch, tag or commit each language merges as custom code (default: each language's `scalar-next` branch), `languages` the languages to build (default: every language the config declares), and `config` a JSON-string config to build once in place of the saved one, without saving it. Git destinations in a sent `config` are ignored: each language keeps the one in the saved config, if any. A language the SDK does not have yet is not built from a sent `config`: add it to the saved config with `updateSdk` first. A successful build of a sent `config` ships like any other: for each language the saved config declares it becomes the version's active build, and unless that language's policy is `manual` (its saved `promotion`, else the team's policy for production) it can also become the current build and sync to the linked repository. An SDK whose config comes from a linked git repository refuses `config` with a 403. The response names the version built and `buildUid`, the build's uid in the SDK's history. A 503 means the custom code could not be read from GitHub and nothing was built; try again.
 
 | Direction | Type |
 | --- | --- |
@@ -1339,6 +1343,7 @@ Start a build with the SDK's saved config. Every input is optional: `version` is
 ```php
 $response = $client->sdks->build(
     'UakgbKJ5m9gl0JDMbcJqL',
+    config: '{"targets":{"typescript":{"packageName":"@acme/sdk"}}}',
     customCodeRef: 'scalar-next',
     languages: ['typescript'],
     version: '1.2.0',
@@ -1392,7 +1397,7 @@ SDKs
 
 #### Link a repository
 
-Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under automatic promotion; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
+Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under an automatic policy; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
 
 | Direction | Type |
 | --- | --- |
@@ -1401,9 +1406,9 @@ Link an existing language target to a GitHub repository accessible through the S
 ```php
 $response = $client->sdks->repositories->link(
     'UakgbKJ5m9gl0JDMbcJqL',
-    baseBranch: 'main',
     language: 'typescript',
     repositoryID: 123456789,
+    baseBranch: 'main',
     prereleaseType: 'beta',
     promotion: 'automatic',
 );

@@ -23,7 +23,7 @@ interface DomainsContract
         string $slug,
         string $domain,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -36,5 +36,5 @@ interface DomainsContract
         string $slug,
         string $domain,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

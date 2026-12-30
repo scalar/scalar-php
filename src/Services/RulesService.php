@@ -86,7 +86,7 @@ final class RulesService implements RulesContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'accessGroupSlug' => $accessGroupSlug,
@@ -115,7 +115,7 @@ final class RulesService implements RulesContract
         string $slug,
         string $namespace,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls(['namespace' => $namespace]);
 
         // @phpstan-ignore-next-line argument.type
@@ -145,7 +145,7 @@ final class RulesService implements RulesContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'namespace' => $namespace,
             'accessGroupSlug' => $accessGroupSlug,
@@ -236,7 +236,7 @@ final class RulesService implements RulesContract
         ?string $slug = null,
         ?string $title = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed {
+    ): null {
         $params = Util::removeNulls([
             'pathnamespace' => $pathnamespace,
             'description' => $description,

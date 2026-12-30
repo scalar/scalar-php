@@ -27,7 +27,7 @@ interface AccessGroupContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 
     /**
      * @api
@@ -44,5 +44,5 @@ interface AccessGroupContract
         string $namespace,
         string $accessGroupSlug,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): null;
 }

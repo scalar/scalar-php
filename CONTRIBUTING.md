@@ -2,7 +2,7 @@
 
 ## Setting up the environment
 
-This package needs PHP >=8.1 and [Composer](https://getcomposer.org/). A plain
+This package needs PHP ^8.2 and [Composer](https://getcomposer.org/). A plain
 `composer install` resolves, since `php-http/discovery` provides the virtual PSR implementation
 packages `composer.json` requires, but it installs no HTTP client: `composer.json` turns off
 discovery's Composer plugin, and constructing `Client` throws when discovery finds no PSR-18 client
@@ -68,7 +68,7 @@ To install from git, add the repository to your project's `composer.json` and re
 ```json
 {
   "repositories": [{ "type": "vcs", "url": "<repository url>" }],
-  "require": { "scalar/sdk": "dev-main" }
+  "require": { "scalar/api-php": "dev-main" }
 }
 ```
 
@@ -76,8 +76,8 @@ Or reference a local checkout:
 
 ```json
 {
-  "repositories": [{ "type": "path", "url": "/path/to/scalar/sdk" }],
-  "require": { "scalar/sdk": "*" }
+  "repositories": [{ "type": "path", "url": "/path/to/scalar/api-php" }],
+  "require": { "scalar/api-php": "*" }
 }
 ```
 

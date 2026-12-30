@@ -9,12 +9,15 @@ use ScalarSdk\Core\Concerns\SdkModel;
 use ScalarSdk\Core\Contracts\BaseModel;
 
 /**
- * @phpstan-type SdkBuildResponseShape = array{version: string}
+ * @phpstan-type SdkBuildResponseShape = array{buildUID: string, version: string}
  */
 final class SdkBuildResponse implements BaseModel
 {
     /** @use SdkModel<SdkBuildResponseShape> */
     use SdkModel;
+
+    #[Required('buildUid')]
+    public string $buildUID;
 
     #[Required]
     public string $version;
@@ -24,13 +27,13 @@ final class SdkBuildResponse implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * SdkBuildResponse::with(version: ...)
+     * SdkBuildResponse::with(buildUID: ..., version: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new SdkBuildResponse)->withVersion(...)
+     * (new SdkBuildResponse)->withBuildUID(...)->withVersion(...)
      * ```
      */
     public function __construct()
@@ -43,11 +46,20 @@ final class SdkBuildResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      */
-    public static function with(string $version): self
+    public static function with(string $buildUID, string $version): self
     {
         $self = new self();
 
+        $self['buildUID'] = $buildUID;
         $self['version'] = $version;
+
+        return $self;
+    }
+
+    public function withBuildUID(string $buildUID): self
+    {
+        $self = clone $this;
+        $self['buildUID'] = $buildUID;
 
         return $self;
     }

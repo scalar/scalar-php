@@ -48,19 +48,27 @@ class APIStatusException extends APIException
         bool $bodyInMessage = true,
     ) {
         $this->response = $response;
+        $this->bodyInMessage = $bodyInMessage;
         $this->status = $response->getStatusCode();
         // A payload handed in is the error itself. Decoding the response instead would read the
         // rest of a stream's event text, which holds no `type` or `code` of its own.
-        $this->body = $body ?? self::decodeBody($response);
+        [$this->body, $this->bodyCut] = null === $body
+            ? self::decodeBody($response)
+            : [$body, false];
         $type = self::errorField($this->body, 'type');
         $this->errorType = is_string($type) ? $type : null;
         $this->errorCode = self::errorField($this->body, 'code');
 
         // Substituting invalid UTF-8 so a body in another encoding — a proxy's Latin-1 error page —
         // still leaves the status in the message instead of failing the whole encode.
+        // The body is masked before it is encoded, every string and key: encoding doubles the backslashes
+        // of a URL already JSON-escaped in it, past what the constructor's own pass can see, and a body
+        // cut at its size limit is masked as cut text, since the cut can split a URL before its `@`.
+        // `$body` itself keeps the value as it was read.
+        $printed = self::redactedBody($this->body, cut: $this->bodyCut);
         $summary = json_encode(
             $bodyInMessage
-                ? ['status' => $this->status, 'body' => $this->body]
+                ? ['status' => $this->status, 'body' => $printed]
                 : ['status' => $this->status],
             flags: JSON_UNESCAPED_SLASHES
             | JSON_UNESCAPED_UNICODE
@@ -88,9 +96,11 @@ class APIStatusException extends APIException
      *
      * At most {@see Util::MAX_ERROR_BODY_BYTES} are read: an error body only explains the failure, and
      * a server sending an endless one would otherwise hold the client until memory ran out. A body cut
-     * short is no longer valid JSON, so it is kept as the text that was read.
+     * short is no longer valid JSON, so it is kept as the text that was read, and reported as cut.
+     *
+     * @return array{mixed, bool} the body, and whether it was cut at the limit
      */
-    private static function decodeBody(ResponseInterface $response): mixed
+    private static function decodeBody(ResponseInterface $response): array
     {
         $stream = $response->getBody();
         // From the start, as a string cast would: a middleware that logged the body by reading it
@@ -100,13 +110,15 @@ class APIStatusException extends APIException
         }
         $text = Util::readAtMost($stream, Util::MAX_ERROR_BODY_BYTES);
         if ('' === $text) {
-            return null;
+            return [null, false];
         }
+        // A body that filled the limit may have more behind it; counting it as cut only masks more.
+        $cut = strlen($text) >= Util::MAX_ERROR_BODY_BYTES;
 
         try {
-            return Util::decodeJson($text);
+            return [Util::decodeJson($text), false];
         } catch (\JsonException) {
-            return $text;
+            return [$text, $cut];
         }
     }
 

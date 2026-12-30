@@ -65,7 +65,7 @@ interface ScalarDocsRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -194,7 +194,7 @@ interface ScalarDocsRawContract
      * @param array<string,mixed>|ScalarDocUpdateProjectParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */

@@ -8,6 +8,7 @@ use ScalarSdk\Core\Attributes\Optional;
 use ScalarSdk\Core\Attributes\Required;
 use ScalarSdk\Core\Concerns\SdkModel;
 use ScalarSdk\Core\Contracts\BaseModel;
+use ScalarSdk\Teams\Invites\Role;
 
 /**
  * @phpstan-import-type TeamSummaryShape from \ScalarSdk\Authentication\TeamSummary
@@ -18,8 +19,10 @@ use ScalarSdk\Core\Contracts\BaseModel;
  *   email: string,
  *   hasGithub: bool,
  *   teams: list<TeamSummary|TeamSummaryShape>,
+ *   teamUID: string,
  *   uid: string,
  *   updatedAt: int,
+ *   role?: null|Role|value-of<Role>,
  *   theme?: string|null,
  * }
  */
@@ -28,6 +31,9 @@ final class User implements BaseModel
     /** @use SdkModel<UserShape> */
     use SdkModel;
 
+    /**
+     * The team a new sign-in by the user starts in. It can differ from `teamUid`, the team this token acts in.
+     */
     #[Required('activeTeamId')]
     public ?string $activeTeamID;
 
@@ -44,11 +50,25 @@ final class User implements BaseModel
     #[Required(list: TeamSummary::class)]
     public array $teams;
 
+    /**
+     * The team this token acts in.
+     */
+    #[Required('teamUid')]
+    public string $teamUID;
+
     #[Required]
     public string $uid;
 
     #[Required]
     public int $updatedAt;
+
+    /**
+     * The role this token acts with in `teamUid`: the role of the member, lowered to what the scopes of the token allow.
+     *
+     * @var value-of<Role>|null $role
+     */
+    #[Optional(enum: Role::class)]
+    public ?string $role;
 
     #[Optional]
     public ?string $theme;
@@ -64,6 +84,7 @@ final class User implements BaseModel
      *   email: ...,
      *   hasGithub: ...,
      *   teams: ...,
+     *   teamUID: ...,
      *   uid: ...,
      *   updatedAt: ...,
      * )
@@ -78,6 +99,7 @@ final class User implements BaseModel
      *   ->withEmail(...)
      *   ->withHasGithub(...)
      *   ->withTeams(...)
+     *   ->withTeamUID(...)
      *   ->withUID(...)
      *   ->withUpdatedAt(...)
      * ```
@@ -93,6 +115,7 @@ final class User implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param list<TeamSummary|TeamSummaryShape> $teams
+     * @param Role|value-of<Role>|null $role
      */
     public static function with(
         ?string $activeTeamID,
@@ -100,8 +123,10 @@ final class User implements BaseModel
         string $email,
         bool $hasGithub,
         array $teams,
+        string $teamUID,
         string $uid,
         int $updatedAt,
+        Role|string|null $role = null,
         ?string $theme = null,
     ): self {
         $self = new self();
@@ -111,14 +136,19 @@ final class User implements BaseModel
         $self['email'] = $email;
         $self['hasGithub'] = $hasGithub;
         $self['teams'] = $teams;
+        $self['teamUID'] = $teamUID;
         $self['uid'] = $uid;
         $self['updatedAt'] = $updatedAt;
 
+        null !== $role && ($self['role'] = $role);
         null !== $theme && ($self['theme'] = $theme);
 
         return $self;
     }
 
+    /**
+     * The team a new sign-in by the user starts in. It can differ from `teamUid`, the team this token acts in.
+     */
     public function withActiveTeamID(?string $activeTeamID): self
     {
         $self = clone $this;
@@ -162,6 +192,17 @@ final class User implements BaseModel
         return $self;
     }
 
+    /**
+     * The team this token acts in.
+     */
+    public function withTeamUID(string $teamUID): self
+    {
+        $self = clone $this;
+        $self['teamUID'] = $teamUID;
+
+        return $self;
+    }
+
     public function withUID(string $uid): self
     {
         $self = clone $this;
@@ -174,6 +215,19 @@ final class User implements BaseModel
     {
         $self = clone $this;
         $self['updatedAt'] = $updatedAt;
+
+        return $self;
+    }
+
+    /**
+     * The role this token acts with in `teamUid`: the role of the member, lowered to what the scopes of the token allow.
+     *
+     * @param Role|value-of<Role> $role
+     */
+    public function withRole(Role|string $role): self
+    {
+        $self = clone $this;
+        $self['role'] = $role;
 
         return $self;
     }

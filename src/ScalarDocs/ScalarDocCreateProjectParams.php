@@ -11,6 +11,7 @@ use ScalarSdk\Core\Concerns\SdkParams;
 use ScalarSdk\Core\Contracts\BaseModel;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\BitbucketRepository;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GithubRepository;
+use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GitlabRepository;
 use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\Provider;
 
 /**
@@ -20,6 +21,7 @@ use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\Provider;
  *
  * @phpstan-import-type BitbucketRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\BitbucketRepository
  * @phpstan-import-type GithubRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GithubRepository
+ * @phpstan-import-type GitlabRepositoryShape from \ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\GitlabRepository
  *
  * @phpstan-type ScalarDocCreateProjectParamsShape = array{
  *   name: string,
@@ -27,6 +29,7 @@ use ScalarSdk\ScalarDocs\ScalarDocCreateProjectParams\Provider;
  *   bitbucketRepository?: null|BitbucketRepository|BitbucketRepositoryShape,
  *   blank?: bool|null,
  *   githubRepository?: null|GithubRepository|GithubRepositoryShape,
+ *   gitlabRepository?: null|GitlabRepository|GitlabRepositoryShape,
  *   isPrivate?: bool|null,
  *   slug?: string|null,
  * }
@@ -52,6 +55,9 @@ final class ScalarDocCreateProjectParams implements BaseModel
 
     #[Optional]
     public ?GithubRepository $githubRepository;
+
+    #[Optional]
+    public ?GitlabRepository $gitlabRepository;
 
     #[Optional]
     public ?bool $isPrivate;
@@ -86,6 +92,7 @@ final class ScalarDocCreateProjectParams implements BaseModel
      * @param Provider|value-of<Provider> $provider
      * @param BitbucketRepository|BitbucketRepositoryShape|null $bitbucketRepository
      * @param GithubRepository|GithubRepositoryShape|null $githubRepository
+     * @param GitlabRepository|GitlabRepositoryShape|null $gitlabRepository
      */
     public static function with(
         string $name,
@@ -93,6 +100,7 @@ final class ScalarDocCreateProjectParams implements BaseModel
         BitbucketRepository|array|null $bitbucketRepository = null,
         ?bool $blank = null,
         GithubRepository|array|null $githubRepository = null,
+        GitlabRepository|array|null $gitlabRepository = null,
         ?bool $isPrivate = null,
         ?string $slug = null,
     ): self {
@@ -106,6 +114,8 @@ final class ScalarDocCreateProjectParams implements BaseModel
         null !== $blank && ($self['blank'] = $blank);
         null !== $githubRepository && ($self['githubRepository'] =
             $githubRepository);
+        null !== $gitlabRepository && ($self['gitlabRepository'] =
+            $gitlabRepository);
         null !== $isPrivate && ($self['isPrivate'] = $isPrivate);
         null !== $slug && ($self['slug'] = $slug);
 
@@ -157,6 +167,17 @@ final class ScalarDocCreateProjectParams implements BaseModel
     {
         $self = clone $this;
         $self['githubRepository'] = $githubRepository;
+
+        return $self;
+    }
+
+    /**
+     * @param GitlabRepository|GitlabRepositoryShape $gitlabRepository
+     */
+    public function withGitlabRepository(GitlabRepository|array $gitlabRepository): self
+    {
+        $self = clone $this;
+        $self['gitlabRepository'] = $gitlabRepository;
 
         return $self;
     }

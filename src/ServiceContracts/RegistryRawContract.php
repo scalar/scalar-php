@@ -50,7 +50,7 @@ interface RegistryRawContract
      * @param array<string,mixed>|RegistryCreateAPIDocumentAccessGroupParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -83,7 +83,7 @@ interface RegistryRawContract
      * @param array<string,mixed>|RegistryDeleteAPIDocumentParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -100,7 +100,7 @@ interface RegistryRawContract
      * @param array<string,mixed>|RegistryDeleteAPIDocumentAccessGroupParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -116,7 +116,7 @@ interface RegistryRawContract
      * @param array<string,mixed>|RegistryDeleteAPIDocumentVersionParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
@@ -190,7 +190,7 @@ interface RegistryRawContract
      * @param array<string,mixed>|RegistryUpdateAPIDocumentParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<null>
      *
      * @throws APIException
      */
