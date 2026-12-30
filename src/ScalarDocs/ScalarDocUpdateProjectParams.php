@@ -8,6 +8,7 @@ use ScalarSdk\Core\Attributes\Optional;
 use ScalarSdk\Core\Concerns\SdkModel;
 use ScalarSdk\Core\Concerns\SdkParams;
 use ScalarSdk\Core\Contracts\BaseModel;
+use ScalarSdk\ScalarDocs\ScalarDocUpdateProjectParams\Promotion;
 
 /**
  * Update project settings. Set `isPrivate` with `accessGroups` to put the site behind a login.
@@ -25,6 +26,7 @@ use ScalarSdk\Core\Contracts\BaseModel;
  *   isPrivate?: bool|null,
  *   loginPortalUID?: LoginPortalUIDShape|null,
  *   name?: string|null,
+ *   promotion?: null|Promotion|value-of<Promotion>,
  * }
  */
 final class ScalarDocUpdateProjectParams implements BaseModel
@@ -56,6 +58,14 @@ final class ScalarDocUpdateProjectParams implements BaseModel
     #[Optional]
     public ?string $name;
 
+    /**
+     * When a build a dependency caused goes live: `automatic` on its own, `manual` when `rollbackDocsPublish` sets it live. A value equal to the team's policy for production is not stored, so the project keeps following the team.
+     *
+     * @var value-of<Promotion>|null $promotion
+     */
+    #[Optional(enum: Promotion::class)]
+    public ?string $promotion;
+
     public function __construct()
     {
         $this->initialize();
@@ -68,6 +78,7 @@ final class ScalarDocUpdateProjectParams implements BaseModel
      *
      * @param list<string>|null $accessGroups
      * @param LoginPortalUIDShape|null $loginPortalUID
+     * @param Promotion|value-of<Promotion>|null $promotion
      */
     public static function with(
         ?array $accessGroups = null,
@@ -77,6 +88,7 @@ final class ScalarDocUpdateProjectParams implements BaseModel
         ?bool $isPrivate = null,
         ?string $loginPortalUID = null,
         ?string $name = null,
+        Promotion|string|null $promotion = null,
     ): self {
         $self = new self();
 
@@ -88,6 +100,7 @@ final class ScalarDocUpdateProjectParams implements BaseModel
         null !== $isPrivate && ($self['isPrivate'] = $isPrivate);
         null !== $loginPortalUID && ($self['loginPortalUID'] = $loginPortalUID);
         null !== $name && ($self['name'] = $name);
+        null !== $promotion && ($self['promotion'] = $promotion);
 
         return $self;
     }
@@ -150,6 +163,19 @@ final class ScalarDocUpdateProjectParams implements BaseModel
     {
         $self = clone $this;
         $self['name'] = $name;
+
+        return $self;
+    }
+
+    /**
+     * When a build a dependency caused goes live: `automatic` on its own, `manual` when `rollbackDocsPublish` sets it live. A value equal to the team's policy for production is not stored, so the project keeps following the team.
+     *
+     * @param Promotion|value-of<Promotion> $promotion
+     */
+    public function withPromotion(Promotion|string $promotion): self
+    {
+        $self = clone $this;
+        $self['promotion'] = $promotion;
 
         return $self;
     }

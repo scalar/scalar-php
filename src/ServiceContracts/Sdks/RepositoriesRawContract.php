@@ -6,11 +6,11 @@ namespace ScalarSdk\ServiceContracts\Sdks;
 
 use ScalarSdk\Core\Contracts\BaseResponse;
 use ScalarSdk\Core\Exceptions\APIException;
-use ScalarSdk\Language;
 use ScalarSdk\RequestOptions;
 use ScalarSdk\Sdks\Repositories\RepositoryLinkParams;
 use ScalarSdk\Sdks\Repositories\RepositoryLinkResponse;
 use ScalarSdk\Sdks\Repositories\RepositoryUnlinkParams;
+use ScalarSdk\Sdks\Repositories\RepositoryUnlinkParams\Language;
 use ScalarSdk\Sdks\Repositories\RepositoryUpdatePublishingParams;
 
 /**
@@ -54,7 +54,7 @@ interface RepositoriesRawContract
     /**
      * @api
      *
-     * @param Language|value-of<Language> $language Path param
+     * @param \ScalarSdk\Sdks\Repositories\RepositoryUpdatePublishingParams\Language|value-of<\ScalarSdk\Sdks\Repositories\RepositoryUpdatePublishingParams\Language> $language Path param
      * @param array<string,mixed>|RepositoryUpdatePublishingParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -63,7 +63,7 @@ interface RepositoriesRawContract
      * @throws APIException
      */
     public function updatePublishing(
-        Language|string $language,
+        \ScalarSdk\Sdks\Repositories\RepositoryUpdatePublishingParams\Language|string $language,
         array|RepositoryUpdatePublishingParams $params,
         RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;

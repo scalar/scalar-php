@@ -13,14 +13,14 @@ use ScalarSdk\Sdks\Repositories\RepositoryLinkParams\Language;
 use ScalarSdk\Sdks\Repositories\RepositoryLinkParams\Promotion;
 
 /**
- * Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under automatic promotion; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
+ * Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under an automatic policy; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
  *
  * @see ScalarSdk\Services\Sdks\RepositoriesService::link()
  *
  * @phpstan-type RepositoryLinkParamsShape = array{
- *   baseBranch: string,
  *   language: Language|value-of<Language>,
  *   repositoryID: int,
+ *   baseBranch?: string|null,
  *   prereleaseType?: string|null,
  *   promotion?: null|Promotion|value-of<Promotion>,
  * }
@@ -31,12 +31,6 @@ final class RepositoryLinkParams implements BaseModel
     use SdkModel;
     use SdkParams;
 
-    /**
-     * Release promote branch. Platform-managed branches such as scalar-next and scalar-generated are reserved.
-     */
-    #[Required]
-    public string $baseBranch;
-
     /** @var value-of<Language> $language */
     #[Required(enum: Language::class)]
     public string $language;
@@ -44,11 +38,17 @@ final class RepositoryLinkParams implements BaseModel
     #[Required('repositoryId')]
     public int $repositoryID;
 
+    /**
+     * Release promote branch, which cannot be a platform-managed one such as scalar-next or scalar-generated; omit to keep the branch the config declares, or `main` when it declares none or a platform-managed one.
+     */
+    #[Optional]
+    public ?string $baseBranch;
+
     #[Optional]
     public ?string $prereleaseType;
 
     /**
-     * Controls when a build becomes current and syncs to GitHub. Omit to preserve the saved policy.
+     * Controls when a build becomes current and syncs to GitHub. The target follows the team's production policy unless it sets its own; a value equal to the team's is not stored. Omit to keep the current setting.
      *
      * @var value-of<Promotion>|null $promotion
      */
@@ -60,16 +60,13 @@ final class RepositoryLinkParams implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * RepositoryLinkParams::with(baseBranch: ..., language: ..., repositoryID: ...)
+     * RepositoryLinkParams::with(language: ..., repositoryID: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new RepositoryLinkParams)
-     *   ->withBaseBranch(...)
-     *   ->withLanguage(...)
-     *   ->withRepositoryID(...)
+     * (new RepositoryLinkParams)->withLanguage(...)->withRepositoryID(...)
      * ```
      */
     public function __construct()
@@ -86,31 +83,20 @@ final class RepositoryLinkParams implements BaseModel
      * @param Promotion|value-of<Promotion>|null $promotion
      */
     public static function with(
-        string $baseBranch,
         Language|string $language,
         int $repositoryID,
+        ?string $baseBranch = null,
         ?string $prereleaseType = null,
         Promotion|string|null $promotion = null,
     ): self {
         $self = new self();
 
-        $self['baseBranch'] = $baseBranch;
         $self['language'] = $language;
         $self['repositoryID'] = $repositoryID;
 
+        null !== $baseBranch && ($self['baseBranch'] = $baseBranch);
         null !== $prereleaseType && ($self['prereleaseType'] = $prereleaseType);
         null !== $promotion && ($self['promotion'] = $promotion);
-
-        return $self;
-    }
-
-    /**
-     * Release promote branch. Platform-managed branches such as scalar-next and scalar-generated are reserved.
-     */
-    public function withBaseBranch(string $baseBranch): self
-    {
-        $self = clone $this;
-        $self['baseBranch'] = $baseBranch;
 
         return $self;
     }
@@ -134,6 +120,17 @@ final class RepositoryLinkParams implements BaseModel
         return $self;
     }
 
+    /**
+     * Release promote branch, which cannot be a platform-managed one such as scalar-next or scalar-generated; omit to keep the branch the config declares, or `main` when it declares none or a platform-managed one.
+     */
+    public function withBaseBranch(string $baseBranch): self
+    {
+        $self = clone $this;
+        $self['baseBranch'] = $baseBranch;
+
+        return $self;
+    }
+
     public function withPrereleaseType(string $prereleaseType): self
     {
         $self = clone $this;
@@ -143,7 +140,7 @@ final class RepositoryLinkParams implements BaseModel
     }
 
     /**
-     * Controls when a build becomes current and syncs to GitHub. Omit to preserve the saved policy.
+     * Controls when a build becomes current and syncs to GitHub. The target follows the team's production policy unless it sets its own; a value equal to the team's is not stored. Omit to keep the current setting.
      *
      * @param Promotion|value-of<Promotion> $promotion
      */

@@ -21,7 +21,6 @@ final class RepositoriesServiceTest extends SmokeTestCase
             static function (Client $client): void {
                 $client->sdks->repositories->link(
                     'UakgbKJ5m9gl0JDMbcJqL',
-                    baseBranch: 'main',
                     language: 'typescript',
                     repositoryID: 123456789,
                 );
@@ -38,9 +37,9 @@ final class RepositoriesServiceTest extends SmokeTestCase
             static function (Client $client): void {
                 $client->sdks->repositories->link(
                     'UakgbKJ5m9gl0JDMbcJqL',
-                    baseBranch: 'main',
                     language: 'typescript',
                     repositoryID: 123456789,
+                    baseBranch: 'main',
                     prereleaseType: 'beta',
                     promotion: 'automatic',
                 );

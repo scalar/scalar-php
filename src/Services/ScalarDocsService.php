@@ -22,6 +22,7 @@ use ScalarSdk\ScalarDocs\ScalarDocNewGuideResponse;
 use ScalarSdk\ScalarDocs\ScalarDocPublishGuideResponse;
 use ScalarSdk\ScalarDocs\ScalarDocPublishProjectResponse;
 use ScalarSdk\ScalarDocs\ScalarDocUpdateProjectConfigResponse;
+use ScalarSdk\ScalarDocs\ScalarDocUpdateProjectParams\Promotion;
 use ScalarSdk\ServiceContracts\ScalarDocsContract;
 
 /**
@@ -355,6 +356,7 @@ final class ScalarDocsService implements ScalarDocsContract
      *
      * @param list<string> $accessGroups
      * @param LoginPortalUIDShape $loginPortalUID
+     * @param Promotion|value-of<Promotion> $promotion When a build a dependency caused goes live: `automatic` on its own, `manual` when `rollbackDocsPublish` sets it live. A value equal to the team's policy for production is not stored, so the project keeps following the team.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -368,6 +370,7 @@ final class ScalarDocsService implements ScalarDocsContract
         ?bool $isPrivate = null,
         ?string $loginPortalUID = null,
         ?string $name = null,
+        Promotion|string|null $promotion = null,
         RequestOptions|array|null $requestOptions = null,
     ): null {
         $params = Util::removeNulls([
@@ -378,6 +381,7 @@ final class ScalarDocsService implements ScalarDocsContract
             'isPrivate' => $isPrivate,
             'loginPortalUID' => $loginPortalUID,
             'name' => $name,
+            'promotion' => $promotion,
         ]);
 
         // @phpstan-ignore-next-line argument.type
