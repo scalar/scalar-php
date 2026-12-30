@@ -30,6 +30,7 @@ use ScalarSdk\ScalarDocs\ScalarDocPublishProjectResponse;
 use ScalarSdk\ScalarDocs\ScalarDocUpdateProjectConfigParams;
 use ScalarSdk\ScalarDocs\ScalarDocUpdateProjectConfigResponse;
 use ScalarSdk\ScalarDocs\ScalarDocUpdateProjectParams;
+use ScalarSdk\ScalarDocs\ScalarDocUpdateProjectParams\Promotion;
 use ScalarSdk\ServiceContracts\ScalarDocsRawContract;
 
 /**
@@ -384,6 +385,7 @@ final class ScalarDocsRawService implements ScalarDocsRawContract
      *   isPrivate?: bool,
      *   loginPortalUID?: LoginPortalUIDShape,
      *   name?: string,
+     *   promotion?: Promotion|value-of<Promotion>,
      * }|ScalarDocUpdateProjectParams $params
      * @param RequestOpts|null $requestOptions
      *

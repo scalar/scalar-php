@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace ScalarSdk\ScalarDocs;
 
+use ScalarSdk\Core\Attributes\Optional;
 use ScalarSdk\Core\Attributes\Required;
 use ScalarSdk\Core\Concerns\SdkModel;
 use ScalarSdk\Core\Contracts\BaseModel;
+use ScalarSdk\ScalarDocs\DocsProject\Promotion;
 
 /**
  * @phpstan-type DocsProjectShape = array{
@@ -21,6 +23,7 @@ use ScalarSdk\Core\Contracts\BaseModel;
  *   publishStatus: string,
  *   slug: string,
  *   uid: string,
+ *   promotion?: null|Promotion|value-of<Promotion>,
  * }
  */
 final class DocsProject implements BaseModel
@@ -60,6 +63,14 @@ final class DocsProject implements BaseModel
 
     #[Required]
     public string $uid;
+
+    /**
+     * When a build a dependency caused goes live: the project's own setting, else the team's policy for production. `manual` holds it until `rollbackDocsPublish` sets it live.
+     *
+     * @var value-of<Promotion>|null $promotion
+     */
+    #[Optional(enum: Promotion::class)]
+    public ?string $promotion;
 
     /**
      * `new DocsProject()` is missing required properties by the API.
@@ -107,6 +118,8 @@ final class DocsProject implements BaseModel
      * Construct an instance from the required parameters.
      *
      * You must use named parameters to construct any parameters with a default value.
+     *
+     * @param Promotion|value-of<Promotion>|null $promotion
      */
     public static function with(
         mixed $accessGroups,
@@ -120,6 +133,7 @@ final class DocsProject implements BaseModel
         string $publishStatus,
         string $slug,
         string $uid,
+        Promotion|string|null $promotion = null,
     ): self {
         $self = new self();
 
@@ -134,6 +148,8 @@ final class DocsProject implements BaseModel
         $self['publishStatus'] = $publishStatus;
         $self['slug'] = $slug;
         $self['uid'] = $uid;
+
+        null !== $promotion && ($self['promotion'] = $promotion);
 
         return $self;
     }
@@ -222,6 +238,19 @@ final class DocsProject implements BaseModel
     {
         $self = clone $this;
         $self['uid'] = $uid;
+
+        return $self;
+    }
+
+    /**
+     * When a build a dependency caused goes live: the project's own setting, else the team's policy for production. `manual` holds it until `rollbackDocsPublish` sets it live.
+     *
+     * @param Promotion|value-of<Promotion> $promotion
+     */
+    public function withPromotion(Promotion|string $promotion): self
+    {
+        $self = clone $this;
+        $self['promotion'] = $promotion;
 
         return $self;
     }

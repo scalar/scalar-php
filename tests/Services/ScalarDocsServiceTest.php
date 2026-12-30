@@ -273,6 +273,7 @@ final class ScalarDocsServiceTest extends SmokeTestCase
                     isPrivate: false,
                     loginPortalUID: 'xxxxx',
                     name: 'Acme Documentation',
+                    promotion: 'manual',
                 );
             },
         );

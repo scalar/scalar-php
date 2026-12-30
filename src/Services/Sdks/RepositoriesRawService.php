@@ -36,12 +36,12 @@ final class RepositoriesRawService implements RepositoriesRawContract
     /**
      * @api
      *
-     * Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under automatic promotion; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
+     * Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under an automatic policy; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
      *
      * @param array{
-     *   baseBranch: string,
      *   language: Language|value-of<Language>,
      *   repositoryID: int,
+     *   baseBranch?: string,
      *   prereleaseType?: string,
      *   promotion?: Promotion|value-of<Promotion>,
      * }|RepositoryLinkParams $params
@@ -76,7 +76,7 @@ final class RepositoriesRawService implements RepositoriesRawContract
      *
      * Unlink one language target from its repository.
      *
-     * @param \ScalarSdk\Language|value-of<\ScalarSdk\Language> $language
+     * @param \ScalarSdk\Sdks\Repositories\RepositoryUnlinkParams\Language|value-of<\ScalarSdk\Sdks\Repositories\RepositoryUnlinkParams\Language> $language
      * @param array{uid: string}|RepositoryUnlinkParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -85,7 +85,7 @@ final class RepositoriesRawService implements RepositoriesRawContract
      * @throws APIException
      */
     public function unlink(
-        \ScalarSdk\Language|string $language,
+        \ScalarSdk\Sdks\Repositories\RepositoryUnlinkParams\Language|string $language,
         array|RepositoryUnlinkParams $params,
         RequestOptions|array|null $requestOptions = null,
     ): BaseResponse {
@@ -110,7 +110,7 @@ final class RepositoriesRawService implements RepositoriesRawContract
      *
      * Toggle publish-on-merge and the release settings for a linked target.
      *
-     * @param \ScalarSdk\Language|value-of<\ScalarSdk\Language> $language Path param
+     * @param \ScalarSdk\Sdks\Repositories\RepositoryUpdatePublishingParams\Language|value-of<\ScalarSdk\Sdks\Repositories\RepositoryUpdatePublishingParams\Language> $language Path param
      * @param array{
      *   uid: string,
      *   publishOnMerge: bool,
@@ -130,7 +130,7 @@ final class RepositoriesRawService implements RepositoriesRawContract
      * @throws APIException
      */
     public function updatePublishing(
-        \ScalarSdk\Language|string $language,
+        \ScalarSdk\Sdks\Repositories\RepositoryUpdatePublishingParams\Language|string $language,
         array|RepositoryUpdatePublishingParams $params,
         RequestOptions|array|null $requestOptions = null,
     ): BaseResponse {
